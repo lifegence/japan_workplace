@@ -78,6 +78,7 @@ class TestPhoneMessage(IntegrationTestCase):
 		from japan_workplace.schedule.test_schedule_api import make_people
 
 		make_people(cls)
+		frappe.db.commit()  # the people outlive a rollback, as in the other test modules
 
 	def setUp(self):
 		clean()

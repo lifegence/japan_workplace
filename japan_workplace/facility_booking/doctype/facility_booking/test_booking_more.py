@@ -19,7 +19,7 @@ from japan_workplace.facility_booking.doctype.facility_booking.test_facility_boo
 )
 from japan_workplace.facility_booking.page.facility_availability.facility_availability import get_availability, get_week
 
-IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Employee", "User", "Event", "Role", "Department"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Employee", "User", "Event", "Role", "Department", "Ringi Type"]
 
 
 def as_user(user, fn, *a, **kw):

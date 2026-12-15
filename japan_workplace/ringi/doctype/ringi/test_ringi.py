@@ -47,9 +47,18 @@ def make_user(email, roles=()):
 	return email
 
 
+def ensure_test_company():
+	"""The company the test employees belong to, inserted directly (no chart of accounts needed)."""
+	if not frappe.db.exists("Company", "RG Test Co"):
+		company = frappe.get_doc({"doctype": "Company", "company_name": "RG Test Co", "abbr": "RGT", "default_currency": "JPY"})
+		company.name = "RG Test Co"
+		company.db_insert()
+
+
 def make_employee(user, reports_to=None):
 	name = frappe.db.get_value("Employee", {"user_id": user})
 	if not name:
+		ensure_test_company()
 		emp = frappe.get_doc(
 			{
 				"doctype": "Employee",
