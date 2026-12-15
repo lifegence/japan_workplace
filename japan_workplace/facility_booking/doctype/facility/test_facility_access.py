@@ -14,7 +14,7 @@ from japan_workplace.ringi.doctype.ringi import test_ringi_department as org
 from japan_workplace.org import has_concurrent_posts
 from japan_workplace.ringi.doctype.ringi.test_ringi import as_user
 
-IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Employee", "User", "Role", "Department", "Event"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Employee", "User", "Role", "Department", "Event", "Ringi Type"]
 
 LAB, OPEN_ROOM = "DH Test Lab", "DH Test Open Room"
 

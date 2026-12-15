@@ -10,7 +10,7 @@ from japan_workplace.facility_booking.doctype.facility_booking.facility_booking 
 	reject_booking,
 )
 
-IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Employee", "User", "Event", "Role", "Department"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Employee", "User", "Event", "Role", "Department", "Ringi Type"]
 
 BOOKER = "gw-booker@example.com"
 OTHER = "gw-other@example.com"

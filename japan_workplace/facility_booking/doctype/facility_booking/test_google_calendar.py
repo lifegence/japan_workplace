@@ -29,6 +29,7 @@ IGNORE_TEST_RECORD_DEPENDENCIES = [
 	"Role",
 	"Department",
 	"Google Calendar",
+	"Ringi Type",
 ]
 
 ROOM = "GW Test Google Room"
