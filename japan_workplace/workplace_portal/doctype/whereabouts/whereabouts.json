@@ -1,0 +1,89 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 12:00:00.000000",
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "doctype": "DocType",
+ "name": "Whereabouts",
+ "module": "Workplace Portal",
+ "engine": "InnoDB",
+ "field_order": [
+  "user",
+  "state",
+  "destination",
+  "column_break_back",
+  "back_at",
+  "note",
+  "set_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "label": "Where",
+   "options": "Out\nIn a Meeting\nBusiness Trip\nWorking from Home\nAway from Desk",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "destination",
+   "fieldtype": "Data",
+   "label": "Destination",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_back",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "back_at",
+   "fieldtype": "Datetime",
+   "label": "Back At",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Data",
+   "label": "Note"
+  },
+  {
+   "fieldname": "set_on",
+   "fieldtype": "Datetime",
+   "label": "Set On",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "index_web_pages_for_search": 0,
+ "autoname": "field:user",
+ "naming_rule": "By fieldname",
+ "description": "Where a person is now (所在), set by the person. Shown in the group schedule, the directory and the home page until the end of the day they come back."
+}

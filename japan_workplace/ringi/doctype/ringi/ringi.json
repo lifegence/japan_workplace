@@ -1,0 +1,281 @@
+{
+ "doctype": "DocType",
+ "name": "Ringi",
+ "module": "Ringi",
+ "engine": "InnoDB",
+ "creation": "2026-11-25 12:00:00.000000",
+ "modified": "2026-12-13 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "naming_series",
+  "title",
+  "ringi_type",
+  "company",
+  "amount",
+  "currency",
+  "column_break_main",
+  "status",
+  "applicant",
+  "applicant_name",
+  "employee",
+  "department",
+  "applied_on",
+  "decided_on",
+  "section_route",
+  "route_template",
+  "current_round",
+  "route_html",
+  "steps",
+  "section_content",
+  "use_items",
+  "values_html",
+  "values",
+  "items",
+  "description",
+  "attachments",
+  "reference_doctype",
+  "reference_name"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "RINGI-.YYYY.-",
+   "default": "RINGI-.YYYY.-",
+   "hidden": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Subject",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ringi_type",
+   "fieldtype": "Link",
+   "label": "Ringi Type",
+   "options": "Ringi Type",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "options": "currency",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nIn Approval\nReturned\nDecided\nRejected\nWithdrawn",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "allow_on_submit": 0
+  },
+  {
+   "fieldname": "applicant",
+   "fieldtype": "Link",
+   "label": "Applicant",
+   "options": "User",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "applicant_name",
+   "fieldtype": "Data",
+   "label": "Applicant Name",
+   "fetch_from": "applicant.full_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "read_only": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department",
+   "ignore_user_permissions": 1,
+   "read_only_depends_on": "eval:!['Draft','Returned'].includes(doc.status)",
+   "description": "Your department, or the department of a concurrent post you hold today. The route (superior, department head) is decided from it"
+  },
+  {
+   "fieldname": "applied_on",
+   "fieldtype": "Datetime",
+   "label": "Applied On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decided_on",
+   "fieldtype": "Datetime",
+   "label": "Decided On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_route",
+   "fieldtype": "Section Break",
+   "label": "Approval Route"
+  },
+  {
+   "fieldname": "route_template",
+   "fieldtype": "Link",
+   "label": "Route Template",
+   "options": "Ringi Route Template",
+   "read_only": 1
+  },
+  {
+   "fieldname": "current_round",
+   "fieldtype": "Int",
+   "label": "Round",
+   "read_only": 1,
+   "default": "0",
+   "hidden": 1
+  },
+  {
+   "fieldname": "route_html",
+   "fieldtype": "HTML",
+   "label": "Route"
+  },
+  {
+   "fieldname": "steps",
+   "fieldtype": "Table",
+   "label": "Steps",
+   "options": "Ringi Step"
+  },
+  {
+   "fieldname": "section_content",
+   "fieldtype": "Section Break",
+   "label": "Content"
+  },
+  {
+   "fieldname": "use_items",
+   "fieldtype": "Check",
+   "label": "Use Line Items",
+   "fetch_from": "ringi_type.use_items",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "values_html",
+   "fieldtype": "HTML",
+   "label": "Form Fields"
+  },
+  {
+   "fieldname": "values",
+   "fieldtype": "Table",
+   "label": "Form Fields",
+   "options": "Ringi Value",
+   "hidden": 1
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Line Items",
+   "options": "Ringi Item",
+   "depends_on": "eval:doc.use_items"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Details",
+   "reqd": 1
+  },
+  {
+   "fieldname": "attachments",
+   "fieldtype": "Table",
+   "label": "Documents to Attach",
+   "options": "Ringi Attachment",
+   "depends_on": "eval:(doc.attachments||[]).length"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Reference Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Reference",
+   "options": "reference_doctype"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Ringi Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Desk User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "naming_series:",
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "track_changes": 1,
+ "search_fields": "title,status,applicant",
+ "default_print_format": "Ringi Document",
+ "description": "Ringi (稟議): an application approved along a route of people decided when it is applied. Create a draft with the subject, type, company, amount and details; the applicant applies it from the form."
+}

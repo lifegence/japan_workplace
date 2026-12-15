@@ -1,0 +1,126 @@
+{
+ "doctype": "DocType",
+ "name": "Ringi Route Template",
+ "module": "Ringi",
+ "engine": "InnoDB",
+ "creation": "2026-11-25 12:00:00.000000",
+ "modified": "2026-11-25 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "template_name",
+  "ringi_type",
+  "company",
+  "column_break_1",
+  "min_amount",
+  "max_amount",
+  "priority",
+  "disabled",
+  "section_steps",
+  "steps"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_name",
+   "fieldtype": "Data",
+   "label": "Template Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "ringi_type",
+   "fieldtype": "Link",
+   "label": "Ringi Type",
+   "options": "Ringi Type",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Leave empty to use for every type"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "in_list_view": 1,
+   "description": "Leave empty to use for every company"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "min_amount",
+   "fieldtype": "Currency",
+   "label": "Amount From",
+   "in_list_view": 1,
+   "description": "Used when the amount is at least this"
+  },
+  {
+   "fieldname": "max_amount",
+   "fieldtype": "Currency",
+   "label": "Amount Up To",
+   "in_list_view": 1,
+   "description": "And at most this (0 = no upper limit)"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "label": "Priority",
+   "description": "When several templates match, the highest priority is used"
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  },
+  {
+   "fieldname": "section_steps",
+   "fieldtype": "Section Break",
+   "label": "Route"
+  },
+  {
+   "fieldname": "steps",
+   "fieldtype": "Table",
+   "label": "Steps",
+   "options": "Ringi Route Template Step",
+   "reqd": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Ringi Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Desk User",
+   "read": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "field:template_name",
+ "title_field": "template_name",
+ "description": "Approval route of ringis by type, company and amount range (the ringi authority rules)."
+}

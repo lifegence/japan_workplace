@@ -1,0 +1,123 @@
+{
+ "doctype": "DocType",
+ "name": "Workplace Home Layout",
+ "module": "Workplace Portal",
+ "engine": "InnoDB",
+ "creation": "2026-12-11 14:00:00.000000",
+ "modified": "2026-12-11 18:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "layout_name",
+  "priority",
+  "column_break_1",
+  "disabled",
+  "section_targets",
+  "targets",
+  "section_parts",
+  "parts",
+  "section_links",
+  "links",
+  "section_cards",
+  "cards"
+ ],
+ "fields": [
+  {
+   "fieldname": "layout_name",
+   "fieldtype": "Data",
+   "label": "Layout Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Int",
+   "label": "Priority",
+   "default": "0",
+   "in_list_view": 1,
+   "description": "Of the layouts for a person, the one with the largest number is used"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_targets",
+   "fieldtype": "Section Break",
+   "label": "For Whom"
+  },
+  {
+   "fieldname": "targets",
+   "fieldtype": "Table",
+   "label": "For Whom",
+   "options": "Workplace Home Target",
+   "description": "Empty: everyone"
+  },
+  {
+   "fieldname": "section_parts",
+   "fieldtype": "Section Break",
+   "label": "Parts"
+  },
+  {
+   "fieldname": "parts",
+   "fieldtype": "Table",
+   "label": "Parts",
+   "options": "Workplace Home Part",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_links",
+   "fieldtype": "Section Break",
+   "label": "Links"
+  },
+  {
+   "fieldname": "links",
+   "fieldtype": "Table",
+   "label": "Links",
+   "options": "Workplace Home Link",
+   "description": "Without a row for Quick Actions, the standard actions are shown there"
+  },
+  {
+   "fieldname": "section_cards",
+   "fieldtype": "Section Break",
+   "label": "Figures"
+  },
+  {
+   "fieldname": "cards",
+   "fieldtype": "Table",
+   "label": "Figures",
+   "options": "Workplace Home Card",
+   "description": "Each card is shown only to people who may read its data"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "field:layout_name",
+ "naming_rule": "By fieldname",
+ "title_field": "layout_name",
+ "track_changes": 1,
+ "description": "What the home page (/desk/workplace-home) shows to whom: parts, links and number cards"
+}

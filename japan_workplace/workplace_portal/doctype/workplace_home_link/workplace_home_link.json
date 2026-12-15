@@ -1,0 +1,69 @@
+{
+ "doctype": "DocType",
+ "name": "Workplace Home Link",
+ "module": "Workplace Portal",
+ "engine": "InnoDB",
+ "creation": "2026-12-11 14:00:00.000000",
+ "modified": "2026-12-11 14:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "label",
+  "shown_in",
+  "url",
+  "document_type",
+  "new_document",
+  "icon"
+ ],
+ "fields": [
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Label",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "shown_in",
+   "fieldtype": "Select",
+   "label": "Shown In",
+   "options": "Links\nQuick Actions",
+   "default": "Links",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "url",
+   "fieldtype": "Data",
+   "label": "URL",
+   "in_list_view": 1,
+   "description": "An address that starts with https:// or, on this site, with /"
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "label": "Document Type",
+   "options": "DocType",
+   "in_list_view": 1,
+   "description": "Instead of a URL. Shown only to people who may open it"
+  },
+  {
+   "fieldname": "new_document",
+   "fieldtype": "Check",
+   "label": "Open a New Document",
+   "depends_on": "document_type"
+  },
+  {
+   "fieldname": "icon",
+   "fieldtype": "Icon",
+   "label": "Icon"
+  }
+ ],
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1
+}

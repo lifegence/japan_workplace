@@ -1,0 +1,221 @@
+{
+ "doctype": "DocType",
+ "name": "Circulation",
+ "module": "Circulation",
+ "engine": "InnoDB",
+ "creation": "2026-11-25 12:00:00.000000",
+ "modified": "2026-12-13 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "naming_series",
+  "title",
+  "due_date",
+  "column_break_1",
+  "status",
+  "sender",
+  "sender_name",
+  "read_count",
+  "recipient_count",
+  "reminded",
+  "section_content",
+  "content",
+  "section_survey",
+  "questions",
+  "anonymous",
+  "last_reminded",
+  "section_recipients",
+  "add_role",
+  "add_department",
+  "recipients",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "CIRC-.YYYY.-",
+   "default": "CIRC-.YYYY.-",
+   "hidden": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Subject",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "label": "Read By",
+   "in_list_view": 1,
+   "description": "Unread recipients are reminded on this day"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nCirculating\nCompleted\nCancelled",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "sender",
+   "fieldtype": "Link",
+   "label": "Sender",
+   "options": "User",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sender_name",
+   "fieldtype": "Data",
+   "label": "Sender Name",
+   "fetch_from": "sender.full_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "read_count",
+   "fieldtype": "Int",
+   "label": "Read",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "recipient_count",
+   "fieldtype": "Int",
+   "label": "Recipients",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "reminded",
+   "fieldtype": "Check",
+   "label": "Reminded",
+   "read_only": 1,
+   "hidden": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "section_content",
+   "fieldtype": "Section Break",
+   "label": "Content"
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Text Editor",
+   "label": "Content",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_survey",
+   "fieldtype": "Section Break",
+   "label": "Survey",
+   "collapsible": 1,
+   "collapsible_depends_on": "eval:(doc.questions||[]).length"
+  },
+  {
+   "fieldname": "questions",
+   "fieldtype": "Table",
+   "label": "Questions",
+   "options": "Circulation Question",
+   "description": "With questions, recipients answer instead of only confirming they have read it"
+  },
+  {
+   "fieldname": "anonymous",
+   "fieldtype": "Check",
+   "label": "Anonymous Answers",
+   "description": "The results do not show who answered what. Who has not answered yet is still shown, to remind them"
+  },
+  {
+   "fieldname": "last_reminded",
+   "fieldtype": "Datetime",
+   "label": "Last Reminded",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "depends_on": "last_reminded"
+  },
+  {
+   "fieldname": "section_recipients",
+   "fieldtype": "Section Break",
+   "label": "Recipients"
+  },
+  {
+   "fieldname": "add_role",
+   "fieldtype": "Link",
+   "label": "Add Everyone with Role",
+   "options": "Role",
+   "description": "Adds the enabled users who have this role"
+  },
+  {
+   "fieldname": "add_department",
+   "fieldtype": "Link",
+   "label": "Add Department",
+   "options": "Department",
+   "ignore_user_permissions": 1,
+   "description": "Adds the users of the active employees in this department"
+  },
+  {
+   "fieldname": "recipients",
+   "fieldtype": "Table",
+   "label": "Recipients",
+   "options": "Circulation Recipient",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Circulation",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Desk User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "naming_series:",
+ "is_submittable": 1,
+ "title_field": "title",
+ "track_changes": 1,
+ "description": "Circulation (回覧): a notice sent to chosen people who each confirm they have read it. For a company-wide notice without confirmation, use Bulletin Post."
+}

@@ -1,0 +1,365 @@
+{
+ "app": "japan_workplace",
+ "charts": [],
+ "content": "[{\"id\":\"jwhead001\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Japan Workplace</b></span>\",\"col\":12}},{\"id\":\"jwshort007\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Workplace Home\",\"col\":3}},{\"id\":\"jwshort008\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee Directory\",\"col\":3}},{\"id\":\"jwshort005\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Group Schedule\",\"col\":3}},{\"id\":\"jwshort006\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Bulletin Board\",\"col\":3}},{\"id\":\"jwshort000\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Facility Availability\",\"col\":3}},{\"id\":\"jwshort001\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Facility Booking\",\"col\":3}},{\"id\":\"jwshort002\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Ringi\",\"col\":3}},{\"id\":\"jwshort003\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"My Approval Tasks\",\"col\":3}},{\"id\":\"jwshort004\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Circulation\",\"col\":3}},{\"id\":\"jwspace001\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"jwcard007\",\"type\":\"card\",\"data\":{\"card_name\":\"Workplace Portal\",\"col\":4}},{\"id\":\"jwcard005\",\"type\":\"card\",\"data\":{\"card_name\":\"Schedule\",\"col\":4}},{\"id\":\"jwcard000\",\"type\":\"card\",\"data\":{\"card_name\":\"Facility Booking\",\"col\":4}},{\"id\":\"jwcard001\",\"type\":\"card\",\"data\":{\"card_name\":\"Ringi\",\"col\":4}},{\"id\":\"jwcard006\",\"type\":\"card\",\"data\":{\"card_name\":\"Bulletin Board\",\"col\":4}},{\"id\":\"jwcard002\",\"type\":\"card\",\"data\":{\"card_name\":\"Circulation\",\"col\":4}},{\"id\":\"jwcard003\",\"type\":\"card\",\"data\":{\"card_name\":\"Reports\",\"col\":4}},{\"id\":\"jwcard004\",\"type\":\"card\",\"data\":{\"card_name\":\"Settings\",\"col\":4}}]",
+ "creation": "2026-11-26 12:00:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "calendar",
+ "idx": 0,
+ "indicator_color": "blue",
+ "is_hidden": 0,
+ "label": "Japan Workplace",
+ "link_type": "DocType",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Workplace Portal",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Workplace Home",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "workplace-home",
+   "link_type": "Page"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Employee Directory",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "employee-directory",
+   "link_type": "Page"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Schedule",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Group Schedule",
+   "link_count": 0,
+   "link_to": "group-schedule",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Schedule Group",
+   "link_count": 0,
+   "link_to": "Schedule Group",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Facility Booking",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Facility Availability",
+   "link_count": 0,
+   "link_to": "facility-availability",
+   "link_type": "Page",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Facility Booking",
+   "link_count": 0,
+   "link_to": "Facility Booking",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Facility",
+   "link_count": 0,
+   "link_to": "Facility",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ringi",
+   "link_count": 6,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ringi",
+   "link_count": 0,
+   "link_to": "Ringi",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ringi Type",
+   "link_count": 0,
+   "link_to": "Ringi Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ringi Route Template",
+   "link_count": 0,
+   "link_to": "Ringi Route Template",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Ringi Requirement",
+   "link_count": 0,
+   "link_to": "Ringi Requirement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Approval Delegation",
+   "link_count": 0,
+   "link_to": "Approval Delegation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Approval Action",
+   "link_count": 0,
+   "link_to": "Approval Action",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bulletin Board",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bulletin Board",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "bulletin-board",
+   "link_type": "Page"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bulletin Post",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Bulletin Post",
+   "link_type": "DocType"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Bulletin Category",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Bulletin Category",
+   "link_type": "DocType"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Circulation",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Circulation",
+   "link_count": 0,
+   "link_to": "Circulation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Reports",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "My Approval Tasks",
+   "link_count": 0,
+   "link_to": "My Approval Tasks",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Ringi Authority Matrix",
+   "link_count": 0,
+   "link_to": "Ringi Authority Matrix",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Settings",
+   "link_count": 2,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Japan Workplace Settings",
+   "link_count": 0,
+   "link_to": "Japan Workplace Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Home Page Layouts",
+   "link_count": 0,
+   "onboard": 0,
+   "type": "Link",
+   "link_to": "Workplace Home Layout",
+   "link_type": "DocType"
+  }
+ ],
+ "modified": "2026-12-11 15:26:24.000000",
+ "modified_by": "Administrator",
+ "module": "Ringi",
+ "name": "Japan Workplace",
+ "number_cards": [],
+ "owner": "Administrator",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 41.0,
+ "shortcuts": [
+  {
+   "label": "Workplace Home",
+   "link_to": "workplace-home",
+   "type": "Page",
+   "color": "Grey"
+  },
+  {
+   "label": "Employee Directory",
+   "link_to": "employee-directory",
+   "type": "Page",
+   "color": "Grey"
+  },
+  {
+   "label": "Group Schedule",
+   "link_to": "group-schedule",
+   "type": "Page",
+   "color": "Grey"
+  },
+  {
+   "label": "Bulletin Board",
+   "link_to": "bulletin-board",
+   "type": "Page",
+   "color": "Grey"
+  },
+  {
+   "label": "Facility Availability",
+   "link_to": "facility-availability",
+   "type": "Page",
+   "color": "Grey"
+  },
+  {
+   "label": "Facility Booking",
+   "link_to": "Facility Booking",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey"
+  },
+  {
+   "label": "Ringi",
+   "link_to": "Ringi",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey"
+  },
+  {
+   "label": "My Approval Tasks",
+   "link_to": "My Approval Tasks",
+   "type": "Report",
+   "color": "Grey"
+  },
+  {
+   "label": "Circulation",
+   "link_to": "Circulation",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey"
+  }
+ ],
+ "standard": 1,
+ "title": "Japan Workplace",
+ "type": "Workspace"
+}

@@ -1,0 +1,54 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 12:00:00.000000",
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "doctype": "DocType",
+ "name": "Circulation Answer",
+ "module": "Circulation",
+ "engine": "InnoDB",
+ "field_order": [
+  "circulation",
+  "respondent",
+  "answers"
+ ],
+ "fields": [
+  {
+   "fieldname": "circulation",
+   "fieldtype": "Link",
+   "label": "Circulation",
+   "options": "Circulation",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "respondent",
+   "fieldtype": "Link",
+   "label": "Respondent",
+   "options": "User",
+   "description": "Empty when the survey is anonymous"
+  },
+  {
+   "fieldname": "answers",
+   "fieldtype": "JSON",
+   "label": "Answers"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "autoname": "hash",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "read_only": 1,
+ "description": "Answers to the questions of a circulation (survey). Read through the circulation's results, by its sender."
+}

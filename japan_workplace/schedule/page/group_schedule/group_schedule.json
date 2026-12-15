@@ -1,0 +1,23 @@
+{
+ "creation": "2026-12-10 23:30:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "calendar",
+ "idx": 0,
+ "modified": "2026-12-10 23:30:00.000000",
+ "modified_by": "Administrator",
+ "module": "Schedule",
+ "name": "group-schedule",
+ "owner": "Administrator",
+ "page_name": "group-schedule",
+ "roles": [
+  {
+   "role": "Desk User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "standard": "Yes",
+ "title": "Group Schedule"
+}

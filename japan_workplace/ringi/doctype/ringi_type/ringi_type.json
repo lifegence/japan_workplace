@@ -1,0 +1,127 @@
+{
+ "doctype": "DocType",
+ "name": "Ringi Type",
+ "module": "Ringi",
+ "engine": "InnoDB",
+ "creation": "2026-11-25 12:00:00.000000",
+ "modified": "2026-12-13 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "type_name",
+  "description",
+  "company",
+  "section_form",
+  "fields",
+  "use_items",
+  "attachments",
+  "section_route",
+  "auto_approve_repeat",
+  "column_route",
+  "allow_pull_up"
+ ],
+ "fields": [
+  {
+   "fieldname": "type_name",
+   "fieldtype": "Data",
+   "label": "Type Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "description": "Leave empty to use it in every company"
+  },
+  {
+   "fieldname": "section_form",
+   "fieldtype": "Section Break",
+   "label": "Ringi Form"
+  },
+  {
+   "fieldname": "fields",
+   "fieldtype": "Table",
+   "label": "Form Fields",
+   "options": "Ringi Type Field",
+   "description": "What the applicant fills in, besides the subject, amount and details"
+  },
+  {
+   "fieldname": "use_items",
+   "fieldtype": "Check",
+   "label": "Use Line Items",
+   "description": "The applicant lists items with quantity and price; the amount is their total"
+  },
+  {
+   "fieldname": "attachments",
+   "fieldtype": "Table",
+   "label": "Documents to Attach",
+   "options": "Ringi Type Attachment"
+  },
+  {
+   "fieldname": "section_route",
+   "fieldtype": "Section Break",
+   "label": "Approval Route"
+  },
+  {
+   "fieldname": "auto_approve_repeat",
+   "fieldtype": "Check",
+   "label": "Skip Repeated Approvers",
+   "default": "0",
+   "description": "When someone who already approved this ringi comes up again later in the route, their step is approved automatically (自動承認)."
+  },
+  {
+   "fieldname": "column_route",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allow_pull_up",
+   "fieldtype": "Check",
+   "label": "Allow Approving Ahead",
+   "default": "0",
+   "description": "An approver of a later step may approve before their turn; the steps before theirs are skipped (引き上げ承認)."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Ringi Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Desk User",
+   "read": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "field:type_name",
+ "title_field": "type_name"
+}

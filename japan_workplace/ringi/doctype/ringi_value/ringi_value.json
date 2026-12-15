@@ -1,0 +1,66 @@
+{
+ "doctype": "DocType",
+ "name": "Ringi Value",
+ "module": "Ringi",
+ "engine": "InnoDB",
+ "creation": "2026-12-13 12:00:00.000000",
+ "modified": "2026-12-13 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "istable": 1,
+ "editable_grid": 1,
+ "field_order": [
+  "label",
+  "fieldtype",
+  "options",
+  "reqd",
+  "description",
+  "value"
+ ],
+ "fields": [
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Field Label",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "fieldtype",
+   "fieldtype": "Data",
+   "label": "Field Kind",
+   "read_only": 1
+  },
+  {
+   "fieldname": "options",
+   "fieldtype": "Small Text",
+   "label": "Field Choices",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reqd",
+   "fieldtype": "Check",
+   "label": "Required",
+   "read_only": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "label": "Note",
+   "read_only": 1
+  },
+  {
+   "fieldname": "value",
+   "fieldtype": "Small Text",
+   "label": "Answer",
+   "in_list_view": 1,
+   "columns": 7
+  }
+ ],
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic"
+}

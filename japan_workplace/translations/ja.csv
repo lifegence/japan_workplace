@@ -1,0 +1,1004 @@
+Japan Workplace,ジャパン ワークプレイス
+Facility Booking,施設予約
+Facility,施設
+Facility Name,施設名
+Facility Type,施設の種類
+Meeting Room,会議室
+Equipment,備品
+Vehicle,車両
+Other,その他
+Company,会社
+Location,場所
+Capacity,定員
+Disabled,無効
+Requires Approval,承認が必要
+Bookings stay Pending Approval until the approver approves them,承認者が承認するまで、予約は「承認待ち」のままになります
+Approver,承認者
+Approver Role,承認者のロール
+"Any user with this role can approve. Used when no approver is set, or in addition to it",このロールを持つ利用者は誰でも承認できます。承認者を指定しない場合、または承認者に加えて使います
+Booking Rules,予約のルール
+Available From,利用可能な開始時刻
+Available To,利用可能な終了時刻
+Leave empty for no limit,空欄の場合は制限なし
+Max Booking Hours,最大予約時間（時間）
+0 means no limit,0 は制限なし
+Description,説明
+Facility Booking Attendee,施設予約の参加者
+Full Name,氏名,Facility Booking Attendee
+Series,番号の体系,Facility Booking
+Series,番号の体系,Ringi
+Purpose,用件,Facility Booking
+From,開始,Approval Delegation
+From,開始,Facility Booking
+To,終了,Approval Delegation
+To,終了,Facility Booking
+Status,ステータス
+Draft,下書き
+Pending Approval,承認待ち,Facility Booking
+Approved,承認済み,Facility Booking
+Approved,承認済み,Ringi Step
+Rejected,却下
+Cancelled,取消済み,Facility Booking
+Booked By,予約者
+Booked By Name,予約者名
+Employee,従業員
+Attendees,参加者,Facility Booking
+Attendees see this booking in their calendar once it is approved,承認されると、参加者のカレンダーにこの予約が表示されます
+Notes,メモ,Facility Booking
+Approval,承認
+Approved / Rejected By,承認・却下した人
+Approved / Rejected On,承認・却下の日時
+Rejection Reason,却下の理由
+Calendar Event,カレンダーの予定,Facility Booking
+Amended From,修正元
+Bookings Calendar,予約カレンダー
+New Booking,新しい予約
+Approve,承認
+Reject,却下
+Reject Booking,予約の却下
+Open Calendar Event,カレンダーの予定を開く
+Set an Approver or an Approver Role when the facility requires approval,承認が必要な施設には、承認者または承認者のロールを設定してください
+Available To must be later than Available From,利用可能な終了時刻は開始時刻より後にしてください
+To must be later than From,終了は開始より後にしてください
+Facility {0} is disabled,施設 {0} は無効です
+Facility {0} can be booked for at most {1} hours,施設 {0} は最大 {1} 時間まで予約できます
+Facility {0} must be booked within a single day,施設 {0} は 1 日の中で予約してください
+Facility {0} is available from {1},施設 {0} は {1} から利用できます
+Facility {0} is available until {1},施設 {0} は {1} まで利用できます
+Row {0}: {1} is listed more than once,{0} 行目：{1} が重複しています
+"{0} is already booked from {1} to {2} ({3}, {4})",{0} は {1} から {2} まで予約済みです（{3}、{4}）
+Time slot not available,この時間帯は予約できません
+You are not allowed to approve this booking,この予約を承認する権限がありません
+You are not allowed to reject this booking,この予約を却下する権限がありません
+Only bookings that are Pending Approval can be approved or rejected,承認・却下できるのは「承認待ち」の予約だけです
+Approve the booking of {0}: {1},{0} の予約を承認してください：{1}
+Rejected: {0},却下：{0}
+Facility Availability,施設の空き状況
+Previous Day,前日
+Next Day,翌日
+Today,今日
+No facilities match the filters.,条件に合う施設がありません。
+Not available,利用できない時間
+Click a free slot to book it.,空いている枠をクリックすると予約できます。
+{0} people,{0} 名
+(approval),（承認制）
+Date,日付
+Ringi,稟議
+Ringi Type,稟議の種類
+Ringi Route Template,承認ルートのひな形
+Ringi Route Template Step,承認ルートのひな形の段
+Ringi Step,承認ステップ
+Ringi Manager,稟議管理者
+Type Name,種類名,Ringi Type
+Template Name,ひな形名,Ringi Route Template
+Step No,段
+Step,段,Ringi Step
+Step Type,種類
+Consultation,合議
+Decision,決裁
+Superior,上長
+Superior Level,上長の段階
+Completion,完了条件,Ringi Route Template Step
+Completion,完了条件,Ringi Step
+All,全員,Ringi Route Template Step
+All,全員,Ringi Step
+Any,いずれか 1 人,Ringi Route Template Step
+Any,いずれか 1 人,Ringi Step
+Amount From,金額（以上）
+Amount Up To,金額（以下）
+Priority,優先度
+Route,ルート
+Steps,ステップ
+Subject,件名
+Amount,金額
+In Approval,承認中
+Returned,差し戻し,Ringi
+Returned,差し戻し,Ringi Step
+Withdrawn,取り下げ
+Applicant,起案者,Ringi
+Applicant Name,起案者名,Ringi
+Applied On,申請日時,Ringi
+Decided On,決裁日時
+Content,内容,Ringi
+Details,詳細
+Reference Type,関連文書の種類,Ringi
+Reference,関連文書,Ringi
+Approval Route,承認ルート
+Route Template,承認ルートのひな形
+Round,回
+Approver Name,承認者名
+Waiting,順番待ち
+Pending,承認待ち,Ringi Step
+Skipped,不要,Ringi Step
+Acted By,処理した人
+Acted On,処理日時
+Comment,コメント
+Build Route,承認ルートを作成
+Apply,申請,Ringi
+Send Back,差し戻し
+Withdraw,取り下げ
+Withdraw this ringi?,この稟議を取り下げますか？
+Round {0},第 {0} 回
+history,履歴
+(any),（いずれか）
+(all),（全員）
+Build Route fills the steps from the route template. You can edit them before applying.,「承認ルートを作成」で、ひな形から承認ステップを作ります。申請する前に編集できます。
+Rows with the same step number are processed in parallel,同じ段の行は同時に回ります（合議）
+Superior: the applicant's reports-to in Employee (level 1) or their superior (level 2),上長：従業員の「上長」欄で決めます（1 = 起案者の上長、2 = その上長）
+All: every approver in this step must approve. Any: one approval completes the step,全員：この段の全員の承認で次へ進みます。いずれか 1 人：1 人の承認で次へ進みます
+Leave empty to use for every type,空欄なら、すべての種類に使います
+Leave empty to use for every company,空欄なら、すべての会社に使います
+Used when the amount is at least this,金額がこの値以上のときに使います
+And at most this (0 = no upper limit),かつ、この値以下のとき（0 = 上限なし）
+"When several templates match, the highest priority is used",複数のひな形が当てはまるときは、優先度の高いものを使います
+Applied (round {0}),申請しました（第 {0} 回）
+Sent back,差し戻しました
+Approve the ringi: {0},稟議を承認してください：{0}
+This ringi is not waiting for your approval,この稟議はあなたの承認待ちではありません
+A ringi can be edited only while it is Draft or Returned,稟議を編集できるのは、下書きと差し戻しのときだけです
+Only the applicant can edit this ringi,この稟議を編集できるのは起案者だけです
+The status changes only through the ringi actions,ステータスは稟議の操作（申請・承認など）でのみ変わります
+The approval record cannot be edited,承認の記録は編集できません
+Only a Draft ringi can be deleted,削除できるのは下書きの稟議だけです
+"No approval route template matches this ringi (type, company and amount)",この稟議（種類・会社・金額）に合う承認ルートのひな形がありません
+Step {0}: no approver found ({1}),{0} 段目：承認者が見つかりません（{1}）
+Only the applicant can apply,申請できるのは起案者だけです
+Only the applicant can withdraw,取り下げできるのは起案者だけです
+Only the applicant can prepare the route,承認ルートを作成できるのは起案者だけです
+The approval route is empty,承認ルートがありません
+Step {0}: approver is missing,{0} 段目：承認者がありません
+The applicant cannot be an approver (step {0}),起案者は承認者になれません（{0} 段目）
+Step {0}: {1} is disabled,{0} 段目：{1} は無効なユーザーです
+Step {0}: {1} is listed more than once,{0} 段目：{1} が重複しています
+Not allowed while the ringi is {0},稟議が「{0}」のときはできません
+Write the reason for sending back,差し戻しの理由を書いてください
+Write the reason for rejecting,却下の理由を書いてください
+Amount Up To must be at least Amount From,金額（以下）は金額（以上）以上にしてください
+Row {0}: Step No must be 1 or more,{0} 行目：段は 1 以上にしてください
+Row {0}: select the user,{0} 行目：ユーザーを選んでください
+Row {0}: select the role,{0} 行目：ロールを選んでください
+Step {0}: all rows of a step must have the same Completion,{0} 段目：同じ段の行は完了条件をそろえてください
+Approval route,承認ルート
+Decided,決裁済み
+Approval Delegation,代理承認の設定
+Delegate,代理人
+Delegate Name,代理人名
+User Name,氏名,Approval Delegation
+Leave empty for every type,空欄なら、すべての種類が対象です
+Reason,理由
+On Behalf,代理
+Acted by a delegate,代理人が処理しました
+Delegates,代理人
+Circulation,回覧
+Circulating,回覧中
+Read,確認済み,Ringi Step
+Confirm Read,確認しました
+Add to Circulation,回覧を追加
+Users,ユーザー
+Add,追加
+You can act on behalf of {0} (delegation).,{0} さんの代理として処理できます（代理承認）。
+ on behalf of {0},（{0} さんの代理）
+This ringi is not circulating to you,この稟議はあなたに回覧されていません
+Only the applicant can add people to the circulation,回覧を追加できるのは起案者だけです
+Read the decided ringi: {0},決裁済みの稟議を確認してください：{0}
+You can set a delegate only for yourself,代理人を設定できるのは本人だけです
+The delegate must be someone else,代理人には本人以外を指定してください
+To must be on or after From,終了日は開始日以降にしてください
+Ringi No.,稟議番号
+Department,部署,Ringi
+Comments,コメント
+Not read yet,未確認
+Ringi Requirement,稟議が必要な文書
+Japan Workplace Settings,Japan Workplace の設定
+Document Type,文書の種類,Ringi Requirement
+Amount Field,金額の項目
+Required From,必要になる金額
+"A submittable document type, for example Purchase Order",提出（確定）する文書の種類。例：発注書（Purchase Order）
+"Fieldname of the amount, for example grand_total. Leave empty to require a ringi for every document",金額の項目名（例：grand_total）。空欄なら、すべての文書で稟議が必要です
+A ringi is required when the amount is at least this,金額がこの値以上のとき、稟議が必要です
+Only a ringi of this type counts. Leave empty for any type,この種類の稟議だけを有効とします。空欄なら種類を問いません
+Notify via Raven,Raven で通知する
+Raven Bot,Raven のボット
+Send a direct message from a Raven bot when a ringi needs approval or is decided (needs the raven app),稟議の承認依頼・回覧・決裁の結果を、Raven のボットからダイレクトメッセージで送ります（raven アプリが必要）
+Name of the Raven Bot that sends the messages,メッセージを送る Raven ボットの名前
+The raven app is not installed on this site,このサイトには raven アプリが入っていません
+Select an existing Raven Bot,既存の Raven ボットを選んでください
+{0} is not a submittable document type,{0} は提出（確定）する文書ではありません
+A ringi cannot require a ringi,稟議に稟議を必要とすることはできません
+{0} has no amount field {1},{0} に金額の項目 {1} がありません
+{0} needs a decided ringi before it can be submitted.,{0}を提出するには、決裁済みの稟議が必要です。
+(required from {0}),（{0} 以上で必要）
+Ringi {0} is {1}.,稟議 {0} は「{1}」です。
+Ringi required,稟議が必要です
+Your ringi was decided: {0},稟議が決裁されました：{0}
+Your ringi was sent back: {0},稟議が差し戻されました：{0}
+Your ringi was rejected: {0},稟議が却下されました：{0}
+Ringi Authority Matrix,決裁権限一覧
+My Ringi Tasks,自分の稟議タスク
+Decided By,決裁者
+Applies,該当
+any one,いずれか 1 人
+Superior ({0} levels up),上長（{0} 段上）
+Shows which route a ringi of this amount uses,この金額の稟議がどのルートを使うかを示します
+Task,タスク
+Current Step,現在の段
+To approve,承認待ち
+To approve (delegate),代理で承認待ち
+To read (circulation),回覧の確認待ち
+My ringi,自分の稟議
+You can see only your own tasks,自分のタスクだけを見られます
+Ringi managers can look at someone else's tasks,稟議管理者は、ほかの人のタスクも見られます
+My Approval Tasks,自分の承認タスク
+Approved by a Delegate,代理人が承認
+Approve the facility booking: {0},施設予約を承認してください：{0}
+Your facility booking was approved: {0},施設予約が承認されました：{0}
+Your facility booking was rejected: {0},施設予約が却下されました：{0}
+Approval Action,稟議・承認の操作
+Send Back is for ringis only,差し戻しは稟議だけで使えます
+Required to send back or reject,差し戻し・却下では必須です
+Write the reason to send back or reject,差し戻し・却下の理由を書いてください
+"A facility booking can be approved or rejected, not sent back",施設予約は承認か却下だけで、差し戻しはできません
+This facility booking is not waiting for your approval,この施設予約はあなたの承認待ちではありません
+An approval action cannot be cancelled. Ask the applicant to apply again if needed.,承認の操作は取り消せません。必要なら起案者に再申請してもらってください。
+Managers can look at someone else's tasks,管理者は、ほかの人のタスクも見られます
+Apply,申請,Approval Action
+Withdraw,取り下げ,Approval Action
+Confirm Read,確認しました,Approval Action
+Approve,承認,Approval Action
+Reject,却下,Approval Action
+Send Back,差し戻し,Approval Action
+Only the applicant can apply or withdraw,申請・取り下げができるのは起案者だけです
+A facility booking can only be approved or rejected,施設予約は承認か却下だけができます
+Approve by Ringi,稟議で承認する
+A booking is approved when a ringi about it is decided (and rejected when the ringi is rejected or withdrawn),この施設の予約は、予約を関連文書にした稟議が決裁されると承認されます（稟議が却下・取り下げになると却下されます）
+Create a ringi to get your facility booking approved: {0},施設予約の承認には稟議が必要です。稟議を起案してください：{0}
+This facility is approved by a ringi. Create a ringi about this booking.,この施設は稟議で承認します。この予約についての稟議を起案してください。
+Approved by ringi {0} ({1}),稟議 {0} で承認（{1}）
+Create Ringi,稟議を起案
+Ringi {0}: {1},稟議 {0}：{1}
+Quantity,数量,Facility
+Quantity,数量,Facility Booking
+How many of this item can be booked at the same time (for example 3 projectors). 1 for a room,同時に予約できる数（例：プロジェクター 3 台）。部屋は 1
+Repeat Of,繰り返しの元,Facility Booking
+The first booking of a repeating series,繰り返し予約の最初の予約
+{0} of {1} are booked at the busiest time.,いちばん混む時間に {1} のうち {0} が予約済みです。
+{0} has only {1},{0} は {1} しかありません
+Only the person who booked can change this booking,この予約を変更できるのは予約した人だけです
+Only a booking that is Pending Approval or Approved can be changed,変更できるのは承認待ち・承認済みの予約だけです
+Submit the booking first,先に予約を提出してください
+"Choose Daily, Weekly or Monthly",毎日・毎週・毎月から選んでください
+Set an end date or a number of times,終了日か回数を指定してください
+View,表示,Facility Booking
+Day (all facilities),日（すべての施設）
+Week (one facility),週（1 つの施設）
+Choose a facility to see its week.,週を表示する施設を選んでください。
+Previous,前へ,Facility Booking
+Next,次へ
+＋ in a booked cell: more of this item are free,予約のある枠の＋：まだ空きがあります
+{0} of {1} booked,{1} のうち {0} が予約済み
+{0} units,{0} 台
+Facility {0} is disabled or not found,施設 {0} は無効か、見つかりません
+Change Time,時間を変更
+Change,変更
+Repeat,繰り返し
+Repeat this booking,この予約を繰り返す
+Every,間隔
+Week,毎週,Facility Booking
+Day,毎日,Facility Booking
+Month,毎月,Facility Booking
+Until,終了日
+Or number of times,または回数
+{0} bookings created.,{0} 件の予約を作りました。
+Skipped (not available):,空いていないため作らなかった日：
+Cancel This and Following,この予約と以降を取消
+Cancel this booking and the later bookings of the series?,この予約と、以降の繰り返し予約を取り消しますか？
+{0} bookings cancelled,{0} 件の予約を取り消しました
+Circulation,回覧,Circulation
+Circulation Recipient,回覧先
+Read By,確認期限
+Unread recipients are reminded on this day,この日に、未確認の人へ催促します
+Sender,差出人,Circulation
+Sender Name,差出人名,Circulation
+Recipients,回覧先,Circulation
+Add Everyone with Role,ロールの全員を追加
+Adds the enabled users who have this role,このロールを持つ有効なユーザーを回覧先に追加します
+Add Department,部署を追加
+Adds the users of the active employees in this department,この部署の在籍中の従業員のユーザーを回覧先に追加します
+Circulating,回覧中,Circulation
+Completed,完了,Circulation
+Cancelled,取消済み,Circulation
+Draft,下書き,Circulation
+Unread,未確認,Circulation Recipient
+Read,確認済み,Circulation Recipient
+Read On,確認日時
+Read the circulation: {0},回覧を確認してください：{0}
+Everyone has read your circulation: {0},回覧が全員に確認されました：{0}
+Reminder: please read the circulation: {0},催促：回覧を確認してください：{0}
+Add at least one recipient,回覧先を 1 人以上追加してください
+Cancel the circulation before deleting it,削除する前に回覧を取り消してください
+This circulation is not waiting for you,この回覧はあなたの確認待ちではありません
+Recipients can be added only while it is circulating,回覧先を追加できるのは回覧中だけです
+Only the sender can add recipients,回覧先を追加できるのは差出人だけです
+A circulation can only be confirmed as read,回覧は「確認しました」だけができます
+Add Recipients,回覧先を追加
+{0} of {1} have read it,{1} 人中 {0} 人が確認済み
+Read By {0},確認期限 {0}
+Department Head,部署長
+Department Head ({0} levels up),部署長（{0} 段上）
+Level,段階,Ringi Route Template Step
+Superior: the applicant's reports-to in Employee (level 1) or their superior (level 2). Department Head: the head of the ringi's department (level 1) or of the department above (level 2),上長：従業員の「上長」欄で決めます（1 = 起案者の上長、2 = その上長）。部署長：稟議の部署の部署長（1）、その上の部署の部署長（2）。部署長がいない部署は上の部署へたどります
+"Your department, or the department of a concurrent post you hold today. The route (superior, department head) is decided from it",自分の部署、または今日有効な兼務先の部署。承認ルート（上長・部署長）はこの部署で決まります
+Department {0} is neither your department nor one of your concurrent posts,部署 {0} は、あなたの部署でも兼務先の部署でもありません
+The approval route was built again for the new department,部署が変わったので、承認ルートを作り直しました
+Used by ringi routes (approver: Department Head) and by facilities managed by this department,稟議の承認ルート（承認者：部署長）と、この部署が管理する施設の承認に使います
+Managing Department,管理部署
+"The head of this department (Department Head on the Department) approves bookings, together with the approver and approver role",この部署の部署長（部署の「部署長」欄）が予約を承認します。承認者・承認者のロールと併用できます
+"Set an Approver, an Approver Role or a Managing Department when the facility requires approval",承認が必要な施設には、承認者・承認者のロール・管理部署のいずれかを設定してください
+Who Can Book,利用できる人
+Limit Who Can Book,利用できる人を限定する
+"Only people in the departments below (or their sub-departments, including concurrent posts) can see and book this facility. With no department, the employees of the facility's company. Facility managers and the approvers always can",下の部署（とその下の部署。兼務先も含む）の人だけが、この施設を見て予約できます。部署を指定しないときは、施設の会社の従業員。施設管理者と承認者はいつでも使えます
+Departments,部署,Facility
+Facility Department,施設の利用部署
+Set the departments (or the company) that can book this facility,この施設を予約できる部署（または会社）を設定してください
+Facility {0} is limited to some departments; you cannot book it,施設 {0} は利用できる部署が限られているため、予約できません
+External Calendar,外部カレンダー
+Add Approved Bookings to Google Calendar,承認済みの予約を Google カレンダーに追加する
+"When a facility booking is approved, its event is added to the booker's Google Calendar (Frappe's Google Calendar integration: Google Settings and the booker's own Google Calendar with Push to Google Calendar). Google sends invitations to the attendees. A failure is logged and does not stop the approval",施設予約が承認されると、その予定を予約者の Google カレンダーに追加します（Frappe の Google カレンダー連携を使います。Google Settings と、予約者本人の Google Calendar で「Push to Google Calendar」が必要）。参加者には Google から招待が届きます。失敗はエラーログに残し、承認は止めません
+Japan Workplace,Japan Workplace（施設予約・稟議・回覧）,Workspace
+Reports,レポート,Workspace
+Settings,設定,Workspace
+Schedule,予定
+Group Schedule,グループの予定表
+Shown to Colleagues,同僚への見せ方
+Busy Only,予定ありだけ
+Show Title,件名と場所を見せる
+Show as Free,空き扱いにする
+Show Other Companies,ほかの会社の人も表示する
+Working Hours Start,勤務開始
+Working Hours End,勤務終了
+Lunch Break Start,昼休みの開始
+Lunch Break End,昼休みの終了
+Busy,予定あり
+Day Off,休み
+Half Day Off,半休
+Working from Home,在宅
+Out on Duty,出張・外出
+What colleagues see of an event when its owner has not chosen. Changing this to Show Title also shows the titles of existing events.,予定の持ち主が選んでいないときに、同僚に見えるもの。「件名と場所を見せる」に変えると、すでにある予定の件名も見えるようになります。
+"Show the schedules and the directory of the employees of every company on this site, not only the viewer's own",自分の会社だけでなく、このサイトにあるすべての会社の従業員の予定と名簿を見せる
+In the group schedule. Empty: the default of Japan Workplace Settings. Participants always see the event.,グループの予定表での見え方。空欄なら Japan Workplace Settings の既定に従います。参加者にはいつも見えます。
+Do not count this event as busy when looking for a free time,空き時間を探すとき、この予定をふさがりとして数えない
+"{0} / {1} pages, {2} people",{0} / {1} ページ、{2} 人
+Besides you. They see the subject and are notified.,自分のほかに参加する人。件名が見え、通知が届きます。
+Choose People,人を選ぶ
+Chosen people ({0}),選んだ人（{0}）
+Click a free time to add a schedule.,空いているところを押すと予定を入れられます。
+(concurrent post),（兼）
+Could not read: {0}. Someone who looks free may be busy.,{0}を読み込めませんでした。空いて見える人にも予定があるかもしれません。
+Default ({0}),既定（{0}）
+Starts,開始
+Ends,終了
+Include Sub-departments,下の部署を含める
+My Calendar,自分のカレンダー
+New Schedule,予定を入れる
+"No one to show. Choose another department, a group, or people.",表示する人がいません。ほかの部署、グループ、人を選んでください。
+Nothing scheduled,予定なし
+Optional. Leave empty to show them once.,任意。空欄なら、今回だけ表示します。
+Save as a group named,グループとして保存する名前
+Saved. The facility is waiting for approval.,保存しました。施設は承認待ちです。
+Schedule Group,予定のグループ
+Shared with Everyone,全員で使う
+(Tentative),（仮）
+Tentative,仮
+The subject will be visible on the facility screens to everyone who can use this facility.,件名は、施設の画面で、この施設を使える全員に見えます。
+Whose Schedules,だれの予定
+You can open it,開ける予定
+Group Name,グループ名
+Schedule Group Member,予定のグループのメンバー
+Everyone can choose this group. Only its owner can change it.,全員がこのグループを選べます。変更できるのは作った人だけです。
+A group can have at most {0} members,グループのメンバーは {0} 人までです
+Invalid list of users,利用者の一覧が正しくありません
+Enter a subject,件名を入力してください
+At most {0} participants,参加者は {0} 人までです
+You cannot add these people: {0},この人たちは追加できません：{0}
+The end must be later than the start,終了は開始より後にしてください
+Choose the times to book a facility,施設を予約するときは、時刻を指定してください
+You were added to a schedule: {0},予定に追加されました：{0}
+Events,予定
+Facility Bookings,施設予約
+Internal Meetings,社内会議
+Leave,休暇
+Attendance Requests,勤怠申請
+In the group schedule. Empty: the site default. The facility screens always show the purpose to everyone who can use the facility.,グループの予定表での見え方。空欄ならサイトの既定。施設の画面では、その施設を使える全員に用件が見えます。
+Free,空き,Group Schedule
+Others,ほかの人の予定,Group Schedule
+Type a name or a department,名前または部署を入力
+Find a Time,空き時間を探す
+Required People,必須の人
+Optional People,任意の人
+Besides you.,自分のほかに。
+A time is offered even if they are busy.,予定があっても、候補に出します。
+Length,長さ,Group Schedule
+Schedule List,予定の一覧
+Length (Minutes),長さ（分）
+From Time,開始時刻
+To Time,終了時刻
+From Date,開始日
+To Date,終了日
+Leave Out the Lunch Break,昼休みを除く
+Include Lunch Break,昼休みも含める
+Facility to Book,予約する施設
+None,なし,Group Schedule
+For How Many People,利用人数
+Search,検索
+{0} minutes,{0}分
+{0} hours,{0}時間
+{0} hours {1} minutes,{0}時間{1}分
+Show Later Times,もっと後の時間を見る
+needs approval,要承認
+Cannot make it: {0},出られない人：{0}
+"Optional, busy: {0}",任意で予定あり：{0}
+Half day off: {0},半休：{0}
+There is no time when everyone required is free. These are the times that only one of them cannot make.,必須の人が全員空いている時間はありません。出られない人が1人だけの時間を表示しています。
+"No free time was found. Try a longer period, other hours or a shorter length.",空き時間がありません。期間を延ばすか、時間帯や長さを変えてください。
+"At most {0} people, you included",人数は自分を含めて {0} 人までです
+You cannot look at the schedules of: {0},この人たちの予定は見られません：{0}
+The length must be from {0} to {1} minutes,長さは {0}〜{1} 分にしてください
+"{0} minutes do not fit between these hours. Widen them, or include the lunch break.",この時間帯には {0} 分の枠が入りません。時間帯を広げるか、昼休みも含めてください。
+"Everyone required is free at some times, but no facility that fits is.",必須の人が全員空いている時間はありますが、条件に合う施設が空いていません。
+"The period is over, or its end is before its start",期間が過ぎているか、終了日が開始日より前です
+The period can be at most {0} days,期間は {0} 日までです
+Free Time,空き時間
+Required but Busy,必須で予定あり
+Optional and Busy,任意で予定あり
+Free Facilities,空いている施設
+Required: {0},必須：{0}
+Optional: {0},任意：{0}
+There are later times too. Start from a later date or hour to see them.,この後にも候補があります。開始日か開始時刻を遅くすると見られます。
+"{0} people, {1} to {2}",{0} 人、{1}〜{2}
+Only the first {0} of {1} people are listed.,{1} 人のうち、最初の {0} 人だけを表示しています。
+Only the first {0} of {1} rows are listed. Choose fewer people or days.,{1} 件のうち、最初の {0} 件だけを表示しています。人か日数を減らしてください。
+Nothing scheduled: {0},予定のない人：{0}
+No one found for {0}.,「{0}」に当たる人が見つかりません。
+{0} fits several people: {1}.,「{0}」に当たる人が複数います：{1}。
+Which person?,どの人ですか
+Choose one of these departments: {0},次の部署から選んでください：{0}
+Share with Participants and Notify,参加者に共有して知らせる
+Participants who are users get this event in their calendar and a notification when they are added,利用者である参加者のカレンダーにこの予定が出ます。追加したときに通知します。
+Notify Attendees,参加者に知らせる
+Tell the attendees when this booking is submitted,予約を提出したときに、参加者に通知します
+Announcements,お知らせ,Bulletin Category
+General Affairs,総務,Bulletin Category
+Systems,システム,Bulletin Category
+Bulletin Board,掲示板
+Bulletin Post,掲示
+Bulletin Category,掲示のカテゴリー
+Bulletin Audience,掲示の宛先
+Bulletin Category Role,カテゴリーに書けるロール
+Bulletin Read Log,掲示の閲覧の記録
+Bulletin Manager,掲示板の管理者
+Attach it as a private file. A public file could be opened by people the post is not for.,非公開のファイルとして添付してください。公開のファイルは、宛先でない人も開けます。
+Comments can be written after the post is published,コメントは、掲示を公開してから書けます
+This post does not take comments,この掲示にはコメントを書けません
+Only the sender can do this,差出人だけができます
+No department,部署なし
+Invalid audience,宛先の形式が正しくありません
+New on the bulletin board: {0},掲示板に新しいお知らせがあります：{0}
+You have not read this post yet: {0},まだ読んでいない掲示があります：{0}
+Type,種類,Bulletin Audience
+Company,会社,Bulletin Audience
+Department,部署,Bulletin Audience
+Role,ロール,Bulletin Audience
+User,利用者,Bulletin Audience
+Value,値,Bulletin Audience
+Name,名前,Bulletin Audience
+Category Name,カテゴリー名
+Order,並び順,Bulletin Category
+Description,説明,Bulletin Category
+Disabled,無効,Bulletin Category
+Approval,承認,Bulletin Category
+Smaller numbers come first,小さい番号から並びます
+No new posts. The posts it has can still be read,新しい掲示を作れません。今ある掲示は読めます
+Who Can Post,書ける人
+Roles That Can Post,書けるロール
+Empty: everyone who uses the desk,空欄：社内の全員
+A post is shown only after someone other than its sender approves it,差出人以外の人が承認してから公開します
+Set an approver or an approver role,承認者か承認者のロールを指定してください
+Sent back: {0},差し戻し：{0}
+"Approve this post? It is published at its time, or now if that has passed.",この掲示を承認しますか？公開日時に公開します。日時を過ぎていれば、すぐに公開します。
+Approved,承認しました,Bulletin Post
+Ask for Approval,承認を申請
+Publish,公開
+Close the Post,掲載を終える
+"Close this post? It moves to the past posts, where its audience can still read it.",掲載を終えますか？「過去の掲示」に移り、宛先の人は引き続き読めます。
+Mark as Unread for Everyone,全員を未読に戻す
+Mark as Unread,未読に戻す
+Notify them again,もう一度通知する
+It is unread for everyone again,全員を未読に戻しました
+Publish Again,もう一度公開する
+Empty: until you close it,空欄：掲載を終えるまで
+Show on the Board,掲示板で見る
+Circulation with This Content,この内容で回覧を作る
+Choose who can read it,宛先を選んでください
+Everyone,全員
+Now,今すぐ
+It is shown after an approver approves it.,承認者が承認してから公開します。
+Asked for approval,承認を申請しました
+It will be published at its time,公開日時に公開します
+Published,公開しました,Bulletin Post Action
+Add to the Audience,宛先を追加
+Needed to publish. A person who joins a department or a role later can read it too,公開するときに必要です。後から部署やロールに加わった人も読めます
+{0} people besides you can read it now,今、自分のほかに {0} 人が読めます
+Departments,部署
+People,人
+Companies,会社
+Roles,ロール
+The pictures in the text belong to this post. People who cannot read the post will not see them in the circulation. Go on?,本文の画像はこの掲示のものです。掲示を読めない人には、回覧でも画像が表示されません。続けますか？
+Subject,件名,Bulletin Post
+Category,カテゴリー,Bulletin Post
+Important,重要
+Status,状態,Bulletin Post
+Draft,下書き,Bulletin Post
+Pending Approval,承認待ち,Bulletin Post
+Scheduled,公開予定,Bulletin Post
+Published,公開中,Bulletin Post
+Closed,終了,Bulletin Post
+Sender,差出人,Bulletin Post
+Sender's Department,差出人の部署
+"Your own department, or one of a concurrent post",自分の部署か、兼務先の部署
+Reason for Sending Back,差し戻しの理由
+Content,本文,Bulletin Post
+Who Can Read It,宛先
+Everyone,全員,Bulletin Post
+Chosen,指定する,Bulletin Post
+Audience,宛先
+Period,掲載の期間,Bulletin Post
+Publish On,公開日時
+Empty: as soon as it is published,空欄：公開の操作をしたとき
+Show Until,掲載の期限
+After this day it is listed only under past posts. Empty: until you close it,この日を過ぎると「過去の掲示」に移ります。空欄：掲載を終えるまで
+Pin to the Top Until,先頭に固定する期限
+Notify the Audience When Published,公開したときに宛先の人へ通知する
+Allow Comments,コメントを許す,Bulletin Post
+Approval,承認,Bulletin Post
+Approved By,承認した人,Bulletin Post
+Approved On,承認した日時,Bulletin Post
+First Published On,最初に公開した日時
+Notify Since,通知の開始日時
+Notification,通知,Bulletin Post
+Reminder,催促,Bulletin Post
+Notifications Sent,通知が済んだ
+Reminded On,催促した日
+Text for Searching,検索用の文
+The audience was approved with the post. Close it and publish it again to change who can read it,宛先も承認されています。変えるには、掲載を終えてから、もう一度公開してください
+Everyone has the role {0}. Choose Everyone as the audience instead,ロール {0} は全員が持っています。宛先で「全員」を選んでください
+The category can be changed only in a draft,カテゴリーを変えられるのは下書きの間だけです
+Category {0} is disabled,カテゴリー {0} は無効です
+You cannot post in {0},{0} には書けません
+{0} cannot post in {1},{0} は {1} に書けません
+The post is already published. Its publishing time cannot be changed,すでに公開しているので、公開日時は変えられません
+"Set when to publish it, or withdraw it",公開日時を入れるか、取り下げてください
+A post that was published cannot be deleted. Close it instead,公開したことのある掲示は削除できません。「掲載を終える」を使ってください
+Not allowed while the post is {0},掲示が「{0}」のときはできません
+No one can approve posts in {0} other than their sender. Ask an administrator to set an approver,{0} には、差出人のほかに承認できる人がいません。承認者の設定を管理者に依頼してください
+"Show Until must be today or later, and not before the post is published",掲載の期限は、今日以降で、公開日より前にならない日にしてください
+They were already reminded today,今日はもう通知しました。明日以降にもう一度送れます
+Approve the post: {0},掲示を承認してください：{0}
+This post is not waiting for your approval,あなたの承認を待っている掲示ではありません
+The post was changed after you opened it. Read it again,開いた後に内容が変わりました。もう一度読んでください
+"Its last day, {0}, has passed. Send it back so that the sender can set a new one",掲載の期限（{0}）を過ぎています。差し戻して、差出人に期限を直してもらってください
+A post you approved was changed: {0},承認した掲示の内容が変わりました：{0}
+Your post was approved: {0},掲示が承認されました：{0}
+Your post was sent back: {0},掲示が差し戻されました：{0}
+Post,掲示,Bulletin Read Log
+User,利用者,Bulletin Read Log
+First Read On,最初に見た日時
+Last Notified On,最後に通知した日時
+New Post,掲示を書く
+Posts as a List,掲示を一覧で見る
+Search the subject and the text,件名と本文を検索
+Unread Only,未読だけ
+Past Posts,過去の掲示
+{0} unread,未読 {0} 件
+Not Published Yet,まだ公開していない掲示
+Sent Back,差し戻し,Bulletin Post
+All,すべて,Bulletin Post
+No posts match.,当てはまる掲示はありません。
+There are no past posts.,過去の掲示はありません。
+There are no posts now.,今、掲示はありません。
+Pinned,固定
+Sent by you,自分の掲示
+Unread,未読,Bulletin Post
+Show More,もっと見る
+Choose a post to read it.,読みたい掲示を選んでください。
+Back to the list,一覧に戻る
+"This post cannot be shown. It may not be for you, or it was deleted.",この掲示は表示できません。宛先に入っていないか、削除された可能性があります。
+Not shown to the audience yet,宛先の人にはまだ表示されていません
+This is a past post,過去の掲示です
+Attachments,添付ファイル
+Write a comment. Everyone who can read the post sees it.,コメントを書く（掲示を読める人の全員に表示されます）
+Send Comment,コメントを送る
+Read by {0} of {1},{1} 人中 {0} 人が見ました
+Approve or Send Back,承認・差し戻し
+Who Has Read It,見た人
+Not Yet,まだの人,Bulletin Post
+Read,見た人,Bulletin Post
+Other companies: {0} of {1} have read it,ほかの会社：{1} 人中 {0} 人が見ました
+Notify Those Who Have Not Read It,まだの人に知らせる
+{0} people are being notified,{0} 人に通知します
+A post can only be approved or sent back,掲示は「承認」か「差し戻し」だけです
+Bulletin,掲示板
+Chosen,指定する
+Today is {0}.,今日は {0} です。
+This period is in the past.,この期間は過去です。
+Mon,月,Weekday
+Tue,火,Weekday
+Wed,水,Weekday
+Thu,木,Weekday
+Fri,金,Weekday
+Sat,土,Weekday
+Sun,日,Weekday
+Workplace Home,個人ページ
+Home Page Layouts,個人ページの配置
+All,すべて,Workplace Home
+This part could not be read. The rest of the page is complete.,この部分を読み込めませんでした。ほかの部分は表示できています。
+Nothing is waiting for you.,待っているものはありません。
+You have no open requests.,手続き中の申請はありません。
+Could not read: {0},読み込めませんでした：{0}
+and {0} more,ほか {0} 件
+Nothing is scheduled today.,今日の予定はありません。
+Now,今,Workplace Home
+Next,次,Workplace Home
+No department is set for you.,所属する部署が設定されていません。
+"No one is off, at home or out today.",今日、休み・在宅・外出の人はいません。
+You have no open ToDo.,未完了の ToDo はありません。
+Due,期限
+Overdue,期限切れ
+Employee Directory,社員名簿
+"Name, department, extension or e-mail",氏名・部署・内線・メール
+{0} (concurrent),{0}（兼）
+"You are not registered as an employee, so no one can be shown.",従業員として登録されていないため、名簿を表示できません。
+No one matches.,当てはまる人はいません。
+There is no one in the directory.,名簿に載っている人はいません。
+Ext.,内線
+Choose a person to see how to reach them.,人を選ぶと、連絡先を表示します。
+This person is not in the directory,この人は名簿に載っていません
+See Schedule,予定を見る
+Arrange a Meeting,会議を入れる
+Chat,チャット
+E-mail,メール
+Extension Number,内線番号
+Work Mobile,会社の携帯
+Company Email,会社のメールアドレス
+{0} is not an active user,{0} は有効な利用者ではありません
+Unknown part,不明な部品です
+Kana,カナ
+Concurrent Posts,兼務先
+Row {0}: the part {1} is already there,{0} 行目：部品「{1}」はすでにあります
+The number cards are not shown until the part Figures is added,部品「会社の数字」を追加するまで、数値カードは表示されません
+Row {0}: enter either a URL or a document type,{0} 行目：URL か文書の種類のどちらか一方を入力してください
+Row {0}: the URL must start with https:// or /,{0} 行目：URL は https:// か / で始めてください
+My booking,自分の予約
+My post,自分の掲示
+and {0} others,ほか {0} 名
+Book a Facility,施設を予約
+New Ringi,稟議を書く
+Workplace Home Card,個人ページの数値カード
+Workplace Home Link,個人ページのリンク
+Shown In,表示する場所
+Links,リンク,Workplace Home Link
+Quick Actions,よく使う操作,Workplace Home Link
+"An address that starts with https:// or, on this site, with /",https:// で始まる URL。このサイトの中なら / で始める
+Instead of a URL. Shown only to people who may open it,URL の代わりに指定する。開ける人にだけ表示される
+Open a New Document,新しい文書を開く
+Workplace Home Target,個人ページの対象
+Company,会社,Workplace Home Target
+Department,部署,Workplace Home Target
+Role,ロール,Workplace Home Target
+Workplace Home Layout,個人ページの配置
+Layout Name,配置の名前
+"Of the layouts for a person, the one with the largest number is used",その人に当てはまる配置のうち、数字が一番大きいものを使う
+For Whom,対象
+Empty: everyone,空欄なら全員
+Parts,部品
+"Without a row for Quick Actions, the standard actions are shown there",「よく使う操作」の行がなければ、標準の操作を表示する
+Figures,会社の数字
+Each card is shown only to people who may read its data,カードは、そのデータを読める人にだけ表示される
+Workplace Home Part,個人ページの部品
+Part,部品
+Today's Schedule,今日の予定,Workplace Home Part
+Waiting for Me,承認・確認待ち,Workplace Home Part
+Announcements,お知らせ,Workplace Home Part
+Department Today,部署の今日,Workplace Home Part
+My ToDo,自分の ToDo,Workplace Home Part
+My Requests,自分が出した申請,Workplace Home Part
+Quick Actions,よく使う操作,Workplace Home Part
+Links,リンク,Workplace Home Part
+Figures,会社の数字,Workplace Home Part
+Heading,見出し
+Empty: the name of the part,空欄なら部品の名前
+Column,列
+Left,左,Workplace Home Part
+Center,中央,Workplace Home Part
+Right,右,Workplace Home Part
+Rows,件数
+At most 20,20 件まで
+Workplace Portal,ポータル
+Hide from the Directory,名簿に出さない
+Shown in the employee directory,社員名簿に表示されます
+"The company's phone. Shown in the employee directory, unlike Mobile",会社が貸与する携帯。「携帯」と違い、社員名簿に表示されます
+Preview for a Person,この人にはどう見えるか
+Which layout and parts this person gets. The contents are not shown.,この人に使われる配置と部品を表示します。中身は表示しません。
+This person gets the layout {0},この人に使われる配置：{0}
+This person gets the standard layout,この人には標準の配置が使われます
+Person,利用者,Workplace Home
+Superior,上長
+Today's Schedule,今日の予定
+Waiting for Me,承認・確認待ち
+My ToDo,自分の ToDo
+Department Today,部署の今日
+Names,氏名
+Family Name First for Japanese Names,日本語の氏名は「姓 名」の順にする
+"Write the full names of users and employees as in 佐藤 健, when the family name is in kanji or hiragana. Other names stay First Name, Last Name. Changing this also changes the names already stored",ユーザーと従業員の氏名を、姓が漢字かひらがなのときは「佐藤 健」の順にします。ほかの氏名は「名 姓」のままです。この設定を変えると、登録済みの氏名も書き換えます
+Add a Part,部品を追加
+"Arrange your own page. Drag the parts or use the arrows, then press Save. Only you see this page.",自分用に並べ替えられます。部品をドラッグするか矢印で動かし、最後に「保存」を押してください。このページは自分にだけ表示されます。
+At most {0} parts and {1} links can be placed,置けるのは、部品が {0} 個、リンクが {1} 件までです
+Back to the Standard Page,標準に戻す
+Changing the personal page is switched off on this site,このサイトでは、個人ページのカスタマイズはできない設定です
+Choose What to List,一覧の内容を選ぶ
+Customize This Page,カスタマイズ
+Empty: the name of the documents,空欄なら文書の種類の名前
+Enter either a URL or a document type in each row,1 行ごとに、URL か文書の種類のどちらか一方を入力します
+Everyone's,全員の分
+Go back to the standard page? What you arranged is deleted.,標準のページに戻しますか？自分で並べた内容は消えます。
+Largest or Latest First,大きい順・新しい順
+Largest or latest first,大きい順・新しい順
+Smallest or earliest first,小さい順・古い順
+Let People Change Their Own Personal Page,社員が自分の個人ページをカスタマイズできる
+List of documents you choose,一覧（表示する文書を選ぶ）
+Mine: assigned to me,自分の分（自分に割り当て）
+Mine: made by me,自分の分（自分が作成）
+Mine: {0} is me,自分の分（{0}が自分）
+Move Down,下へ
+Move Up,上へ
+No figures yet. Choose them with Settings.,まだ数字がありません。「設定」で選んでください。
+No links yet. Add them with Settings.,まだリンクがありません。「設定」で追加してください。
+Nothing is scheduled in this period.,この期間の予定はありません。
+"Only Mine, by Field",本人の分に絞る項目
+Personal Page,個人ページ
+Place at least one part,部品を 1 つ以上置いてください
+Row {0}: choose what to list,{0} 行目：一覧にする文書の種類を選んでください
+Row {0}: enter a label and either a URL or a document type,{0} 行目：ラベルと、URL か文書の種類のどちらか一方を入力してください
+Row {0}: the conditions of the list cannot be read,{0} 行目：一覧の条件を読み取れません
+Row {0}: you may not read {1},{0} 行目：「{1}」を見る権限がありません
+Row {0}: {1} cannot be shown as a list,{0} 行目：「{1}」は一覧にできません
+Row {0}: {1} has no field {2},{0} 行目：「{1}」に項目「{2}」がありません
+Schedule: {0},予定（{0}）
+There are no number cards you can use.,使える数値カードがありません。
+There is nothing in this list.,当てはまるものはありません。
+This person arranged the page for themselves,この人は、自分用に並べた個人ページを使っています
+"When this is off, everyone sees the layout made by the administrator. What people had made is kept",外すと、全員に管理者の配置を表示します。社員が作った配置は残ります
+Whose,対象の人
+Workplace Personal Page,自分用の個人ページ
+Your page was saved,個人ページを保存しました
+Order,並び順,Workplace Home
+List,一覧,Workplace Home Part
+Empty: today,空欄なら今日
+Document Type,文書の種類,Workplace Home
+Invalid value,値が正しくありません
+Handle Here,その場で処理
+Requested by,申請者
+Read by,確認期限
+Open the Form,フォームで開く
+Booked Time,予約の日時
+It is done,完了しました
+Write the reason,理由を書いてください
+Do you want to {0}?,{0}しますか？
+This is not waiting for you any more,これはもうあなたの承認待ちではありません
+This cannot be done here,この操作はここではできません
+Line Items,明細
+Documents to Attach,添付書類
+Specification,仕様
+Use Line Items,明細を使う
+One choice per line,1 行に 1 つ
+Shown under the field,入力欄の下に表示する
+Leave empty to use it in every company,空欄ならすべての会社で使う
+"What the applicant fills in, besides the subject, amount and details",件名・金額・詳細のほかに、起案者が入力する項目
+The applicant lists items with quantity and price; the amount is their total,起案者が品目・数量・単価を並べ、その合計を金額にする
+"For example: quotation, contract draft",例：見積書、契約書の案
+Not attached,未添付
+Ringi type {0} is for {1},稟議の種類「{0}」は {1} 用です
+{0}: {1} is not a valid value,{0}：「{1}」は正しい値ではありません
+Row {0} of the line items: quantity and price cannot be negative,明細の {0} 行目：数量と単価はマイナスにできません
+Attachment: {0},添付：{0}
+Fill in before applying: {0},申請の前に入力してください：{0}
+Not complete,入力が足りません
+Form Fields,申請の項目
+Ringi Form,書式
+Field Kind,種類
+Field Label,項目名
+Field Choices,選択肢
+Document Name,書類
+Answer,内容
+LINE Connect,LINE 連携
+LINE Connect Settings,LINE 連携の設定
+LINE Connect Link,LINE の連携
+LINE Receipt,LINE で受け付けたレシート
+Use the LINE connection,LINE との連携を使う
+Channel Secret,チャネルシークレット
+Channel Access Token (long-lived),チャネルアクセストークン（長期）
+Accept clock-in and clock-out,打刻を受け付ける
+Creates an HRMS Employee Checkin,HRMS の従業員チェックインを作る
+Accept expense claims (photos of receipts),経費申請（レシートの写真）を受け付ける
+Expense Type for Claims from LINE,LINE から作る経費申請の経費の種類
+Used for the line of the expense claim made from LINE (when HRMS expense claims are made),LINE から作る経費申請の明細に使う（HRMS の経費申請を作る場合）
+Link Code Valid For (Minutes),連携コードの有効時間（分）
+LINE User ID,LINE のユーザー ID
+Link Code,連携コード
+Code Expires,コードの有効期限
+Linked On,連携した日時
+Code Issued,コード発行中
+Linked,連携済み
+Unlinked,解除
+Received On,受け付けた日時
+Why It Could Not Be Made,作成できなかった理由
+Photo of the Receipt,レシートの写真
+LINE Message ID,LINE のメッセージ ID
+Waiting for Amount,金額待ち
+Claimed,経費申請済み
+Not Made,作成できず
+"Set the Webhook URL of the Messaging API channel in LINE Developers to <code>https://(this site)/api/method/japan_workplace.line_connect.webhook.receive</code>, and turn off auto-reply messages.","LINE Developers の Messaging API チャネルの Webhook URL に <code>https://（このサイト）/api/method/japan_workplace.line_connect.webhook.receive</code> を設定し、応答メッセージ（自動応答）をオフにしてください。"
+The LINE connection is not in use,LINE との連携は使われていません
+The signature is not valid,署名が正しくありません
+It could not be done. Please try again later.,処理できませんでした。時間をおいてもう一度お試しください。
+"Thank you for adding us. On your personal page in the company system, press Connect LINE and send the 6-digit code shown there.",友だち追加ありがとうございます。社内のシステムの個人ページで「LINE と連携」を押し、表示された 6 桁のコードをここに送ってください。
+"Your LINE is not connected yet. On your personal page in the company system, press Connect LINE and send the 6-digit code shown there.",まだ連携されていません。社内のシステムの個人ページで「LINE と連携」を押し、表示された 6 桁のコードを送ってください。
+Please log in,ログインしてください
+The code is wrong or has expired. Issue a new code on the page.,コードが正しくないか、有効期限が切れています。画面でコードを出し直してください。
+Connected to the account of {0}.,{0} さんのアカウントと連携しました。
+"How to use: send 出勤 or 退勤 to clock in or out. Send a photo of a receipt for an expense claim, then the amount and what it was for, like 1200 タクシー代. Send 取消 to cancel a receipt that waits for the amount.",使い方：「出勤」「退勤」で打刻します。レシートの写真を送ると経費申請を受け付けます。そのあと「1200 タクシー代」の形で金額と内容を送ってください。「取消」で金額待ちのレシートを取り消します。
+Clock-in and clock-out are not accepted,打刻は受け付けていません
+This site has no attendance (HRMS),打刻の機能（HRMS）がこのサイトにありません
+"You are not registered as an active employee, so you cannot clock in or out",在籍中の従業員として登録されていないため、打刻できません
+Clocked in at {0},出勤を記録しました（{0}）
+Clocked out at {0},退勤を記録しました（{0}）
+Expense claims are not accepted,経費申請は受け付けていません
+This receipt has already been received,このレシートは受付済みです
+"Received the receipt ({0}). Send the amount and what it was for, like 1200 タクシー代.",レシートを受け付けました（{0}）。金額と内容を「1200 タクシー代」の形で送ってください。
+No receipt waits for the amount,金額待ちのレシートはありません
+Cancelled receipt {0},レシート {0} を取り消しました
+Send a photo of the receipt first,先にレシートの写真を送ってください
+Send an amount of 1 yen or more,金額は 1 円以上で送ってください
+"Made expense claim {0} as a draft ({1}, {2}). Check it and submit it.",経費申請 {0} を下書きで作りました（{1}・{2}）。内容を確かめて申請してください。
+"Received the amount and what it was for ({0}, {1}). The person in charge will make the expense claim.",金額と内容を受け付けました（{0}・{1}）。経費申請は担当者が作ります。
+This site has no expense claims (HRMS),経費申請の機能（HRMS）がこのサイトにありません
+Not registered as an active employee,在籍中の従業員として登録されていません
+The expense type for claims is not set in LINE Connect Settings,LINE 連携の設定で、経費申請の経費の種類が決まっていません
+LINE (Connected),LINE（連携済み）
+Connect LINE,LINE と連携
+"Your LINE is connected. To connect another LINE account, send this code from it.",LINE は連携済みです。別の LINE アカウントに切り替えるときは、そのアカウントからこのコードを送ってください。
+"Add the company's LINE Official Account as a friend, then send this code in the chat.",会社の LINE 公式アカウントを友だち追加して、トークでこのコードを送ってください。
+Valid until {0},有効期限：{0}
+"In LINE: send 出勤 or 退勤 to clock in or out, or a photo of a receipt for an expense claim.",LINE では「出勤」「退勤」で打刻、レシートの写真で経費申請ができます。
+Disconnect,連携を解除
+Skip Repeated Approvers,同じ人の承認を省く（自動承認）
+"When someone who already approved this ringi comes up again later in the route, their step is approved automatically (自動承認).",経路の後の段に、この稟議をすでに承認した人がもう一度出てくると、その段は自動で承認済みになります（自動承認）。
+Allow Approving Ahead,後の段の人の先行承認を認める（引き上げ承認）
+An approver of a later step may approve before their turn; the steps before theirs are skipped (引き上げ承認).,後の段の承認者が順番の前に承認でき、その前の段は飛ばされます（引き上げ承認）。
+Note,備考
+Why the step was approved or skipped without the approver acting,承認者の操作なしに承認・スキップされた理由
+Approved automatically: already approved at step {0},自動承認：第 {0} 段で承認済み
+Step {0}: approved automatically for {1},第 {0} 段：{1} さんの承認を自動で済ませました
+Skipped: {0} at step {1} approved ahead,スキップ：第 {1} 段の {0} さんが引き上げ承認
+Approved ahead of steps {0},第 {0} 段より先に承認（引き上げ承認）
+"Approved ahead, skipping steps {0}",引き上げ承認（第 {0} 段を飛ばしました）
+Your step comes later. Approving now skips the steps before yours (approve ahead).,あなたの段はまだ先です。今承認すると、その前の段は飛ばされます（引き上げ承認）。
+Approve Ahead,先に承認（引き上げ）
+Whereabouts,所在
+My Whereabouts,自分の所在
+Where,所在
+Out,外出
+In a Meeting,会議中
+Business Trip,出張
+Away from Desk,離席
+Destination,行き先
+Back At,戻り予定
+Set On,設定日時
+I'm Back,戻りました
+Welcome back,おかえりなさい
+"{0}: {1}",{0}：{1}
+"{0} (back {1})",{0}（{1} 戻り）
+Choose where you are,所在を選んでください
+The time you come back has already passed,戻り予定の時刻が過ぎています
+Phone Message,電話メモ
+Phone Messages,電話メモ,Workplace Home Part
+Phone Messages,電話メモ
+Take a Phone Message,電話メモを残す
+For,宛先
+For (Name),宛先（氏名）
+Caller,相手
+Company / Organization,会社・団体
+Request,用件
+What They Said,伝言
+Phone Number,電話番号
+Please Call Back,折り返しお願いします
+Will Call Again,また電話します
+Called,電話がありました
+Message Only,伝言のみ
+Received At,受けた日時
+Unread,未読
+Opened,既読
+Taken By,受けた人
+Taken By (Name),受けた人（氏名）
+Phone message: {0},電話メモ：{0}
+Mark as Done,対応済みにする
+Mark as Unread,未読に戻す
+Not Done Yet,未対応に戻す
+Call,電話をかける
+No phone messages for you.,電話メモはありません。
+{0} cannot receive messages,{0} には電話メモを送れません
+Only the one who took the message can correct it, and only until it is read,電話メモを直せるのは受けた人だけで、相手が読むまでです
+Only the person the message is for can mark it,電話メモの状態を変えられるのは宛先の人だけです
+Unknown status,不明な状態です
+Survey,アンケート
+Questions,設問
+Question,設問
+Answer Type,回答の形式
+Single Choice,1つ選ぶ
+Multiple Choice,複数選ぶ
+Free Text,自由記述
+Choices,選択肢
+One per line (for Single and Multiple Choice),1 行に 1 つ（「1つ選ぶ」「複数選ぶ」のとき）
+Anonymous Answers,匿名で回答を集める
+"The results do not show who answered what. Who has not answered yet is still shown, to remind them",集計には誰がどう答えたかを出しません。催促のため、まだ答えていない人は表示します
+"With questions, recipients answer instead of only confirming they have read it",設問を入れると、宛先の人は確認の代わりに回答します
+Last Reminded,最後に催促した日時
+Circulation Question,回覧の設問
+Circulation Answer,回覧の回答
+Respondent,回答者
+Empty when the survey is anonymous,匿名のアンケートでは空欄
+Answers,回答
+Answer the survey: {0},アンケートに回答してください：{0}
+Reminder: please answer the survey: {0},催促：アンケートに回答してください：{0}
+{0} of {1} have answered,{1} 人中 {0} 人が回答
+Results,集計
+Remind Those Not Done,未対応の人に催促
+Remind everyone who has not answered or read it yet?,まだ回答・確認していない人全員に催促しますか？
+Reminded {0} people,{0} 人に催促しました
+Answer the Survey,アンケートに回答する
+Send the Answers,回答を送る
+Thank you for answering,回答ありがとうございました
+No answers yet,まだ回答がありません
+(anonymous),（匿名）
+Not answered yet,未回答
+Download CSV,CSV をダウンロード
+Count / Answered By,人数・回答者
+Question {0}: write at least two choices, one per line,設問 {0}：選択肢を 1 行に 1 つ、2 つ以上書いてください
+Question {0}: a choice is written twice,設問 {0}：同じ選択肢が 2 回書かれています
+Question {0}: choose from the choices,設問 {0}：選択肢から選んでください
+Question {0} needs an answer,設問 {0} に回答してください
+This circulation has no questions,この回覧には設問がありません
+Answer the questions in the circulation,回覧を開いて設問に回答してください
+Only the sender can remind,催促できるのは送った人だけです
+It is not circulating,回覧中ではありません
+Only the sender can see the results,集計を見られるのは送った人だけです
+Choice / Answer,選択肢・回答

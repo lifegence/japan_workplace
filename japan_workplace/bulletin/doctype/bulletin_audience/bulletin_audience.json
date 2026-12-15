@@ -1,0 +1,59 @@
+{
+ "doctype": "DocType",
+ "name": "Bulletin Audience",
+ "module": "Bulletin",
+ "engine": "InnoDB",
+ "creation": "2026-12-11 10:00:00.000000",
+ "modified": "2026-12-11 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "audience_type",
+  "audience",
+  "label",
+  "include_sub"
+ ],
+ "fields": [
+  {
+   "fieldname": "audience_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Company\nDepartment\nRole\nUser",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "audience",
+   "fieldtype": "Dynamic Link",
+   "label": "Value",
+   "options": "audience_type",
+   "reqd": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Name",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 5
+  },
+  {
+   "fieldname": "include_sub",
+   "fieldtype": "Check",
+   "label": "Include Sub-departments",
+   "default": "1",
+   "in_list_view": 1,
+   "columns": 2,
+   "depends_on": "eval:doc.audience_type==='Department'"
+  }
+ ],
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1
+}

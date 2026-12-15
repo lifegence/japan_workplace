@@ -1,0 +1,81 @@
+{
+ "doctype": "DocType",
+ "name": "Workplace Personal Page",
+ "module": "Workplace Portal",
+ "engine": "InnoDB",
+ "creation": "2026-12-11 18:00:00.000000",
+ "modified": "2026-12-11 18:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "user",
+  "section_parts",
+  "parts",
+  "section_links",
+  "links",
+  "section_cards",
+  "cards"
+ ],
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "options": "User",
+   "label": "User",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_parts",
+   "fieldtype": "Section Break",
+   "label": "Parts"
+  },
+  {
+   "fieldname": "parts",
+   "fieldtype": "Table",
+   "label": "Parts",
+   "options": "Workplace Home Part",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_links",
+   "fieldtype": "Section Break",
+   "label": "Links"
+  },
+  {
+   "fieldname": "links",
+   "fieldtype": "Table",
+   "label": "Links",
+   "options": "Workplace Home Link",
+   "description": "Without a row for Quick Actions, the standard actions are shown there"
+  },
+  {
+   "fieldname": "section_cards",
+   "fieldtype": "Section Break",
+   "label": "Figures"
+  },
+  {
+   "fieldname": "cards",
+   "fieldtype": "Table",
+   "label": "Figures",
+   "options": "Workplace Home Card",
+   "description": "Each card is shown only to people who may read its data"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "delete": 1,
+   "report": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "hash",
+ "description": "The personal page (/desk/workplace-home) as its owner arranged it. Changed only on the page itself",
+ "title_field": "user"
+}

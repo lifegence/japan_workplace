@@ -1,0 +1,163 @@
+{
+ "doctype": "DocType",
+ "name": "Japan Workplace Settings",
+ "module": "Ringi",
+ "engine": "InnoDB",
+ "creation": "2026-11-25 12:00:00.000000",
+ "modified": "2026-12-11 18:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "section_raven",
+  "notify_via_raven",
+  "raven_bot",
+  "section_calendar",
+  "sync_bookings_to_google",
+  "section_schedule",
+  "schedule_visibility",
+  "show_other_companies",
+  "column_break_schedule",
+  "work_start",
+  "work_end",
+  "lunch_start",
+  "lunch_end",
+  "section_names",
+  "family_name_first",
+  "section_personal_page",
+  "allow_personal_pages"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_raven",
+   "fieldtype": "Section Break",
+   "label": "Raven"
+  },
+  {
+   "fieldname": "notify_via_raven",
+   "fieldtype": "Check",
+   "label": "Notify via Raven",
+   "description": "Send a direct message from a Raven bot when a ringi needs approval or is decided (needs the raven app)"
+  },
+  {
+   "fieldname": "raven_bot",
+   "fieldtype": "Data",
+   "label": "Raven Bot",
+   "depends_on": "eval:doc.notify_via_raven",
+   "description": "Name of the Raven Bot that sends the messages"
+  },
+  {
+   "fieldname": "section_calendar",
+   "fieldtype": "Section Break",
+   "label": "External Calendar"
+  },
+  {
+   "fieldname": "sync_bookings_to_google",
+   "fieldtype": "Check",
+   "label": "Add Approved Bookings to Google Calendar",
+   "description": "When a facility booking is approved, its event is added to the booker's Google Calendar (Frappe's Google Calendar integration: Google Settings and the booker's own Google Calendar with Push to Google Calendar). Google sends invitations to the attendees. A failure is logged and does not stop the approval"
+  },
+  {
+   "fieldname": "section_schedule",
+   "fieldtype": "Section Break",
+   "label": "Group Schedule"
+  },
+  {
+   "default": "Busy Only",
+   "description": "What colleagues see of an event when its owner has not chosen. Changing this to Show Title also shows the titles of existing events.",
+   "fieldname": "schedule_visibility",
+   "fieldtype": "Select",
+   "label": "Shown to Colleagues",
+   "options": "Busy Only\nShow Title"
+  },
+  {
+   "default": "0",
+   "description": "Show the schedules and the directory of the employees of every company on this site, not only the viewer's own",
+   "fieldname": "show_other_companies",
+   "fieldtype": "Check",
+   "label": "Show Other Companies"
+  },
+  {
+   "fieldname": "column_break_schedule",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "09:00:00",
+   "fieldname": "work_start",
+   "fieldtype": "Time",
+   "label": "Working Hours Start"
+  },
+  {
+   "default": "18:00:00",
+   "fieldname": "work_end",
+   "fieldtype": "Time",
+   "label": "Working Hours End"
+  },
+  {
+   "default": "12:00:00",
+   "fieldname": "lunch_start",
+   "fieldtype": "Time",
+   "label": "Lunch Break Start"
+  },
+  {
+   "default": "13:00:00",
+   "fieldname": "lunch_end",
+   "fieldtype": "Time",
+   "label": "Lunch Break End"
+  },
+  {
+   "fieldname": "section_names",
+   "fieldtype": "Section Break",
+   "label": "Names"
+  },
+  {
+   "default": "1",
+   "description": "Write the full names of users and employees as in 佐藤 健, when the family name is in kanji or hiragana. Other names stay First Name, Last Name. Changing this also changes the names already stored",
+   "fieldname": "family_name_first",
+   "fieldtype": "Check",
+   "label": "Family Name First for Japanese Names"
+  },
+  {
+   "fieldname": "section_personal_page",
+   "fieldtype": "Section Break",
+   "label": "Personal Page"
+  },
+  {
+   "fieldname": "allow_personal_pages",
+   "fieldtype": "Check",
+   "label": "Let People Change Their Own Personal Page",
+   "default": "1",
+   "description": "When this is off, everyone sees the layout made by the administrator. What people had made is kept"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Ringi Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "issingle": 1
+}

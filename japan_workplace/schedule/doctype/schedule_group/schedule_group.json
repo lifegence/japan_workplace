@@ -1,0 +1,69 @@
+{
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "creation": "2026-12-10 23:30:00.000000",
+ "modified": "2026-12-10 23:30:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "module": "Schedule",
+ "states": [],
+ "row_format": "Dynamic",
+ "sort_order": "DESC",
+ "name": "Schedule Group",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "title_field": "group_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "group_name",
+ "sort_field": "creation",
+ "fields": [
+  {
+   "fieldname": "group_name",
+   "fieldtype": "Data",
+   "label": "Group Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "shared",
+   "fieldtype": "Check",
+   "label": "Shared with Everyone",
+   "default": "0",
+   "in_list_view": 1,
+   "description": "Everyone can choose this group. Only its owner can change it."
+  },
+  {
+   "fieldname": "members",
+   "fieldtype": "Table",
+   "label": "Members",
+   "options": "Schedule Group Member",
+   "reqd": 1
+  }
+ ],
+ "field_order": [
+  "group_name",
+  "shared",
+  "members"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Desk User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1
+  }
+ ]
+}

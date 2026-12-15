@@ -1,0 +1,143 @@
+{
+ "doctype": "DocType",
+ "name": "Bulletin Category",
+ "module": "Bulletin",
+ "engine": "InnoDB",
+ "creation": "2026-12-11 10:00:00.000000",
+ "modified": "2026-12-11 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "category_name",
+  "sequence",
+  "column_break_1",
+  "disabled",
+  "section_desc",
+  "description",
+  "section_writers",
+  "writers",
+  "section_approval",
+  "requires_approval",
+  "column_break_2",
+  "approver",
+  "approver_role"
+ ],
+ "fields": [
+  {
+   "fieldname": "category_name",
+   "fieldtype": "Data",
+   "label": "Category Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "label": "Order",
+   "in_list_view": 1,
+   "description": "Smaller numbers come first"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled",
+   "description": "No new posts. The posts it has can still be read"
+  },
+  {
+   "fieldname": "section_desc",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "section_writers",
+   "fieldtype": "Section Break",
+   "label": "Who Can Post"
+  },
+  {
+   "fieldname": "writers",
+   "fieldtype": "Table MultiSelect",
+   "label": "Roles That Can Post",
+   "options": "Bulletin Category Role",
+   "description": "Empty: everyone who uses the desk"
+  },
+  {
+   "fieldname": "section_approval",
+   "fieldtype": "Section Break",
+   "label": "Approval"
+  },
+  {
+   "fieldname": "requires_approval",
+   "fieldtype": "Check",
+   "label": "Requires Approval",
+   "in_list_view": 1,
+   "description": "A post is shown only after someone other than its sender approves it"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approver",
+   "fieldtype": "Link",
+   "label": "Approver",
+   "options": "User",
+   "depends_on": "requires_approval"
+  },
+  {
+   "fieldname": "approver_role",
+   "fieldtype": "Link",
+   "label": "Approver Role",
+   "options": "Role",
+   "depends_on": "requires_approval"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Bulletin Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Desk User",
+   "read": 1,
+   "select": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "field:category_name",
+ "naming_rule": "By fieldname",
+ "allow_rename": 1,
+ "title_field": "category_name",
+ "description": "Category of the bulletin board: who can post in it and whether posts need approval"
+}

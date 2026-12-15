@@ -1,0 +1,23 @@
+{
+ "creation": "2026-12-11 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "message",
+ "idx": 0,
+ "modified": "2026-12-11 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Bulletin",
+ "name": "bulletin-board",
+ "owner": "Administrator",
+ "page_name": "bulletin-board",
+ "roles": [
+  {
+   "role": "Desk User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "standard": "Yes",
+ "title": "Bulletin Board"
+}

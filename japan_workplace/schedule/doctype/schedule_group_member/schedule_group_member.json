@@ -1,0 +1,41 @@
+{
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "creation": "2026-12-10 23:30:00.000000",
+ "modified": "2026-12-10 23:30:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "module": "Schedule",
+ "states": [],
+ "row_format": "Dynamic",
+ "sort_order": "DESC",
+ "name": "Schedule Group Member",
+ "istable": 1,
+ "editable_grid": 1,
+ "sort_field": "creation",
+ "fields": [
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 5
+  },
+  {
+   "fieldname": "user_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "fetch_from": "user.full_name",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 5
+  }
+ ],
+ "field_order": [
+  "user",
+  "user_name"
+ ],
+ "permissions": []
+}

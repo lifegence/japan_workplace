@@ -1,0 +1,316 @@
+{
+ "doctype": "DocType",
+ "name": "Bulletin Post",
+ "module": "Bulletin",
+ "engine": "InnoDB",
+ "creation": "2026-12-11 10:00:00.000000",
+ "modified": "2026-12-11 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "title",
+  "category",
+  "important",
+  "column_break_1",
+  "status",
+  "sender",
+  "sender_name",
+  "sender_department",
+  "return_reason",
+  "section_content",
+  "content",
+  "section_audience",
+  "audience_scope",
+  "audience",
+  "section_period",
+  "publish_on",
+  "expires_on",
+  "column_break_2",
+  "pinned_until",
+  "notify_on_publish",
+  "allow_comments",
+  "section_approval",
+  "approved_by",
+  "column_break_3",
+  "approved_on",
+  "first_published_on",
+  "notify_since",
+  "notify_kind",
+  "notify_done",
+  "reminded_on",
+  "search_text"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Subject",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Link",
+   "label": "Category",
+   "options": "Bulletin Category",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "important",
+   "fieldtype": "Check",
+   "label": "Important"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPending Approval\nScheduled\nPublished\nClosed",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sender",
+   "fieldtype": "Link",
+   "label": "Sender",
+   "options": "User",
+   "ignore_user_permissions": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "sender_name",
+   "fieldtype": "Data",
+   "label": "Sender",
+   "fetch_from": "sender.full_name",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sender_department",
+   "fieldtype": "Link",
+   "label": "Sender's Department",
+   "options": "Department",
+   "ignore_user_permissions": 1,
+   "no_copy": 1,
+   "description": "Your own department, or one of a concurrent post"
+  },
+  {
+   "fieldname": "return_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for Sending Back",
+   "depends_on": "return_reason",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_content",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "content",
+   "fieldtype": "Text Editor",
+   "label": "Content",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_audience",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "audience_scope",
+   "fieldtype": "Select",
+   "label": "Who Can Read It",
+   "options": "\nEveryone\nChosen",
+   "description": "Needed to publish. A person who joins a department or a role later can read it too"
+  },
+  {
+   "fieldname": "audience",
+   "fieldtype": "Table",
+   "label": "Audience",
+   "options": "Bulletin Audience",
+   "depends_on": "eval:doc.audience_scope==='Chosen'"
+  },
+  {
+   "fieldname": "section_period",
+   "fieldtype": "Section Break",
+   "label": "Period"
+  },
+  {
+   "fieldname": "publish_on",
+   "fieldtype": "Datetime",
+   "label": "Publish On",
+   "no_copy": 1,
+   "in_list_view": 1,
+   "description": "Empty: as soon as it is published"
+  },
+  {
+   "fieldname": "expires_on",
+   "fieldtype": "Date",
+   "label": "Show Until",
+   "no_copy": 1,
+   "description": "After this day it is listed only under past posts. Empty: until you close it"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pinned_until",
+   "fieldtype": "Date",
+   "label": "Pin to the Top Until",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "notify_on_publish",
+   "fieldtype": "Check",
+   "label": "Notify the Audience When Published",
+   "default": "1"
+  },
+  {
+   "fieldname": "allow_comments",
+   "fieldtype": "Check",
+   "label": "Allow Comments",
+   "default": "0"
+  },
+  {
+   "fieldname": "section_approval",
+   "fieldtype": "Section Break",
+   "label": "Approval",
+   "depends_on": "approved_by"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "options": "User",
+   "ignore_user_permissions": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "first_published_on",
+   "fieldtype": "Datetime",
+   "label": "First Published On",
+   "read_only": 1,
+   "no_copy": 1,
+   "hidden": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "notify_since",
+   "fieldtype": "Datetime",
+   "label": "Notify Since",
+   "read_only": 1,
+   "no_copy": 1,
+   "hidden": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "notify_kind",
+   "fieldtype": "Select",
+   "label": "Notification",
+   "options": "\nPublished\nReminder",
+   "read_only": 1,
+   "no_copy": 1,
+   "hidden": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "notify_done",
+   "fieldtype": "Check",
+   "label": "Notifications Sent",
+   "default": "1",
+   "read_only": 1,
+   "no_copy": 1,
+   "hidden": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "reminded_on",
+   "fieldtype": "Date",
+   "label": "Reminded On",
+   "read_only": 1,
+   "no_copy": 1,
+   "hidden": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "search_text",
+   "fieldtype": "Long Text",
+   "label": "Text for Searching",
+   "read_only": 1,
+   "no_copy": 1,
+   "hidden": 1,
+   "print_hide": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Bulletin Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Desk User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "BB-.YYYY.-.#####",
+ "naming_rule": "Expression (old style)",
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "title,category",
+ "track_changes": 1,
+ "description": "A post on the bulletin board (掲示). It is always created as a draft; its sender publishes it with the button on the form. What must be confirmed by each reader is a Circulation, not a post."
+}

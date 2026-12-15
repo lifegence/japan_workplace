@@ -1,0 +1,23 @@
+{
+ "creation": "2026-12-11 14:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "icon": "users",
+ "idx": 0,
+ "modified": "2026-12-11 14:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Workplace Portal",
+ "name": "employee-directory",
+ "owner": "Administrator",
+ "page_name": "employee-directory",
+ "roles": [
+  {
+   "role": "Desk User"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "standard": "Yes",
+ "title": "Employee Directory"
+}

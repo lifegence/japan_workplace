@@ -1,0 +1,39 @@
+{
+ "doctype": "DocType",
+ "name": "Ringi Type Attachment",
+ "module": "Ringi",
+ "engine": "InnoDB",
+ "creation": "2026-12-13 12:00:00.000000",
+ "modified": "2026-12-13 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "istable": 1,
+ "editable_grid": 1,
+ "field_order": [
+  "label",
+  "required"
+ ],
+ "fields": [
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Document Name",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 6,
+   "description": "For example: quotation, contract draft"
+  },
+  {
+   "fieldname": "required",
+   "fieldtype": "Check",
+   "label": "Required",
+   "in_list_view": 1,
+   "columns": 2
+  }
+ ],
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic"
+}

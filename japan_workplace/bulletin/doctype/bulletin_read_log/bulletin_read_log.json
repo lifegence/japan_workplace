@@ -1,0 +1,63 @@
+{
+ "doctype": "DocType",
+ "name": "Bulletin Read Log",
+ "module": "Bulletin",
+ "engine": "InnoDB",
+ "creation": "2026-12-11 10:00:00.000000",
+ "modified": "2026-12-11 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "post",
+  "user",
+  "first_read_on",
+  "notified_on"
+ ],
+ "fields": [
+  {
+   "fieldname": "post",
+   "fieldtype": "Link",
+   "label": "Post",
+   "options": "Bulletin Post",
+   "reqd": 1,
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "first_read_on",
+   "fieldtype": "Datetime",
+   "label": "First Read On",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "notified_on",
+   "fieldtype": "Datetime",
+   "label": "Last Notified On"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "hash",
+ "naming_rule": "Random",
+ "in_create": 1,
+ "description": "One row per post and person: when they first read it and when they were last notified"
+}

@@ -1,0 +1,156 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 12:00:00.000000",
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "docstatus": 0,
+ "doctype": "DocType",
+ "name": "Phone Message",
+ "module": "Workplace Portal",
+ "engine": "InnoDB",
+ "field_order": [
+  "for_user",
+  "for_name",
+  "caller",
+  "caller_company",
+  "phone",
+  "column_break_request",
+  "request",
+  "received_at",
+  "status",
+  "section_message",
+  "message",
+  "taken_by",
+  "taken_by_name",
+  "title"
+ ],
+ "fields": [
+  {
+   "fieldname": "for_user",
+   "fieldtype": "Link",
+   "label": "For",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "for_name",
+   "fieldtype": "Data",
+   "label": "For (Name)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "caller",
+   "fieldtype": "Data",
+   "label": "Caller",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "caller_company",
+   "fieldtype": "Data",
+   "label": "Company / Organization",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "phone",
+   "fieldtype": "Data",
+   "label": "Phone Number",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "column_break_request",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "request",
+   "fieldtype": "Select",
+   "label": "Request",
+   "options": "Please Call Back\nWill Call Again\nCalled\nMessage Only",
+   "default": "Please Call Back",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "received_at",
+   "fieldtype": "Datetime",
+   "label": "Received At",
+   "default": "Now",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Unread\nOpened\nDone",
+   "default": "Unread",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section_message",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "message",
+   "fieldtype": "Small Text",
+   "label": "What They Said"
+  },
+  {
+   "fieldname": "taken_by",
+   "fieldtype": "Link",
+   "label": "Taken By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "taken_by_name",
+   "fieldtype": "Data",
+   "label": "Taken By (Name)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "hidden": 1,
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Desk User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "index_web_pages_for_search": 0,
+ "autoname": "format:PM-{YYYY}-{#####}",
+ "naming_rule": "Expression",
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "track_changes": 1,
+ "description": "A phone message (電話メモ) taken for a colleague. The person it is for is notified; only they and the one who took it can read it."
+}

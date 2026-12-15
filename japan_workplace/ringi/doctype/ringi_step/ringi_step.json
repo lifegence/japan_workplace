@@ -1,0 +1,137 @@
+{
+ "doctype": "DocType",
+ "name": "Ringi Step",
+ "module": "Ringi",
+ "engine": "InnoDB",
+ "creation": "2026-11-25 12:00:00.000000",
+ "modified": "2026-11-25 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "round",
+  "step_no",
+  "step_type",
+  "approver",
+  "approver_name",
+  "group_rule",
+  "status",
+  "acted_by",
+  "on_behalf",
+  "delegates",
+  "acted_on",
+  "comment",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "round",
+   "fieldtype": "Int",
+   "label": "Round",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "step_no",
+   "fieldtype": "Int",
+   "label": "Step No",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "step_type",
+   "fieldtype": "Select",
+   "label": "Step Type",
+   "options": "Approval\nConsultation\nDecision\nCirculation",
+   "default": "Approval",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "approver",
+   "fieldtype": "Link",
+   "label": "Approver",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "approver_name",
+   "fieldtype": "Data",
+   "label": "Approver Name",
+   "fetch_from": "approver.full_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "group_rule",
+   "fieldtype": "Select",
+   "label": "Completion",
+   "options": "All\nAny",
+   "default": "All"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Waiting\nPending\nApproved\nReturned\nRejected\nSkipped\nRead",
+   "default": "Waiting",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "acted_by",
+   "fieldtype": "Link",
+   "label": "Acted By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "on_behalf",
+   "fieldtype": "Check",
+   "label": "On Behalf",
+   "read_only": 1,
+   "description": "Acted by a delegate"
+  },
+  {
+   "fieldname": "delegates",
+   "fieldtype": "Small Text",
+   "label": "Delegates",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "acted_on",
+   "fieldtype": "Datetime",
+   "label": "Acted On",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "comment",
+   "fieldtype": "Small Text",
+   "label": "Comment",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Note",
+   "read_only": 1,
+   "description": "Why the step was approved or skipped without the approver acting"
+  }
+ ],
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1
+}

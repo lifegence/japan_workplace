@@ -1,0 +1,123 @@
+{
+ "doctype": "DocType",
+ "name": "Workplace Home Part",
+ "module": "Workplace Portal",
+ "engine": "InnoDB",
+ "creation": "2026-12-11 14:00:00.000000",
+ "modified": "2026-12-11 18:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "part",
+  "title",
+  "column",
+  "rows",
+  "period",
+  "section_list",
+  "set_list",
+  "document_type",
+  "only_mine",
+  "column_break_list",
+  "list_filters",
+  "sort_by",
+  "sort_descending"
+ ],
+ "fields": [
+  {
+   "fieldname": "part",
+   "fieldtype": "Select",
+   "label": "Part",
+   "options": "Today's Schedule\nWaiting for Me\nPhone Messages\nAnnouncements\nDepartment Today\nMy ToDo\nMy Requests\nQuick Actions\nLinks\nFigures\nList",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Heading",
+   "in_list_view": 1,
+   "description": "Empty: the name of the part"
+  },
+  {
+   "fieldname": "column",
+   "fieldtype": "Select",
+   "label": "Column",
+   "options": "Left\nCenter\nRight",
+   "default": "Left",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rows",
+   "fieldtype": "Int",
+   "label": "Rows",
+   "default": "5",
+   "in_list_view": 1,
+   "non_negative": 1,
+   "description": "At most 20"
+  },
+  {
+   "fieldname": "period",
+   "fieldtype": "Select",
+   "label": "Period",
+   "options": "\nThis Week\nNext 7 Days",
+   "depends_on": "eval:doc.part==\"Today's Schedule\"",
+   "description": "Empty: today"
+  },
+  {
+   "fieldname": "section_list",
+   "fieldtype": "Section Break",
+   "label": "List",
+   "depends_on": "eval:doc.part==\"List\""
+  },
+  {
+   "fieldname": "set_list",
+   "fieldtype": "Button",
+   "label": "Choose What to List"
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Link",
+   "label": "Document Type",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "only_mine",
+   "fieldtype": "Data",
+   "label": "Only Mine, by Field",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_list",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "list_filters",
+   "fieldtype": "Code",
+   "label": "Conditions",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sort_by",
+   "fieldtype": "Data",
+   "label": "Sort By",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sort_descending",
+   "fieldtype": "Check",
+   "label": "Largest or Latest First",
+   "read_only": 1
+  }
+ ],
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1
+}

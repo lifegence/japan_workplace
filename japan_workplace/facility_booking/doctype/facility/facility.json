@@ -1,0 +1,241 @@
+{
+ "doctype": "DocType",
+ "name": "Facility",
+ "module": "Facility Booking",
+ "engine": "InnoDB",
+ "creation": "2026-11-22 14:00:00.000000",
+ "modified": "2026-11-26 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "facility_name",
+  "facility_type",
+  "company",
+  "location",
+  "capacity",
+  "quantity",
+  "disabled",
+  "column_break_main",
+  "requires_approval",
+  "approver",
+  "approver_role",
+  "managing_department",
+  "approval_by_ringi",
+  "ringi_type",
+  "section_access",
+  "restrict_access",
+  "allowed_departments",
+  "section_hours",
+  "available_from",
+  "available_to",
+  "column_break_rules",
+  "max_booking_hours",
+  "section_desc",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "facility_name",
+   "fieldtype": "Data",
+   "label": "Facility Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "facility_type",
+   "fieldtype": "Select",
+   "label": "Facility Type",
+   "options": "Meeting Room\nEquipment\nVehicle\nOther",
+   "default": "Meeting Room",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "label": "Location"
+  },
+  {
+   "fieldname": "capacity",
+   "fieldtype": "Int",
+   "label": "Capacity",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Int",
+   "label": "Quantity",
+   "default": "1",
+   "non_negative": 1,
+   "description": "How many of this item can be booked at the same time (for example 3 projectors). 1 for a room"
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled",
+   "default": "0"
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "requires_approval",
+   "fieldtype": "Check",
+   "label": "Requires Approval",
+   "default": "0",
+   "in_list_view": 1,
+   "description": "Bookings stay Pending Approval until the approver approves them"
+  },
+  {
+   "fieldname": "approver",
+   "fieldtype": "Link",
+   "label": "Approver",
+   "options": "User",
+   "depends_on": "requires_approval"
+  },
+  {
+   "fieldname": "approver_role",
+   "fieldtype": "Link",
+   "label": "Approver Role",
+   "options": "Role",
+   "depends_on": "requires_approval",
+   "description": "Any user with this role can approve. Used when no approver is set, or in addition to it"
+  },
+  {
+   "fieldname": "managing_department",
+   "fieldtype": "Link",
+   "label": "Managing Department",
+   "options": "Department",
+   "depends_on": "requires_approval",
+   "ignore_user_permissions": 1,
+   "description": "The head of this department (Department Head on the Department) approves bookings, together with the approver and approver role"
+  },
+  {
+   "fieldname": "approval_by_ringi",
+   "fieldtype": "Check",
+   "label": "Approve by Ringi",
+   "description": "A booking is approved when a ringi about it is decided (and rejected when the ringi is rejected or withdrawn)"
+  },
+  {
+   "fieldname": "ringi_type",
+   "fieldtype": "Link",
+   "label": "Ringi Type",
+   "options": "Ringi Type",
+   "depends_on": "eval:doc.approval_by_ringi",
+   "description": "Only a ringi of this type counts. Leave empty for any type"
+  },
+  {
+   "fieldname": "section_access",
+   "fieldtype": "Section Break",
+   "label": "Who Can Book",
+   "collapsible": 1,
+   "collapsible_depends_on": "restrict_access"
+  },
+  {
+   "fieldname": "restrict_access",
+   "fieldtype": "Check",
+   "label": "Limit Who Can Book",
+   "default": "0",
+   "description": "Only people in the departments below (or their sub-departments, including concurrent posts) can see and book this facility. With no department, the employees of the facility's company. Facility managers and the approvers always can"
+  },
+  {
+   "fieldname": "allowed_departments",
+   "fieldtype": "Table MultiSelect",
+   "label": "Departments",
+   "options": "Facility Department",
+   "depends_on": "restrict_access"
+  },
+  {
+   "fieldname": "section_hours",
+   "fieldtype": "Section Break",
+   "label": "Booking Rules"
+  },
+  {
+   "fieldname": "available_from",
+   "fieldtype": "Time",
+   "label": "Available From",
+   "description": "Leave empty for no limit"
+  },
+  {
+   "fieldname": "available_to",
+   "fieldtype": "Time",
+   "label": "Available To"
+  },
+  {
+   "fieldname": "column_break_rules",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "max_booking_hours",
+   "fieldtype": "Float",
+   "label": "Max Booking Hours",
+   "non_negative": 1,
+   "description": "0 means no limit"
+  },
+  {
+   "fieldname": "section_desc",
+   "fieldtype": "Section Break",
+   "label": ""
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Facility Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "Desk User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "field:facility_name",
+ "naming_rule": "By fieldname",
+ "title_field": "facility_name",
+ "show_title_field_in_link": 0,
+ "search_fields": "facility_type,location",
+ "quick_entry": 0,
+ "track_changes": 1
+}

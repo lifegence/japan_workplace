@@ -1,0 +1,114 @@
+{
+ "doctype": "DocType",
+ "name": "Approval Action",
+ "module": "Ringi",
+ "engine": "InnoDB",
+ "creation": "2026-11-25 12:00:00.000000",
+ "modified": "2026-12-11 10:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "reference_doctype",
+  "reference_name",
+  "action",
+  "column_break_1",
+  "document_title",
+  "result",
+  "section_comment",
+  "comment",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Select",
+   "label": "Document Type",
+   "options": "Ringi\nFacility Booking\nCirculation\nBulletin Post",
+   "default": "Ringi",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Document",
+   "options": "reference_doctype",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "action",
+   "fieldtype": "Select",
+   "label": "Action",
+   "options": "Approve\nSend Back\nReject\nApply\nWithdraw\nConfirm Read",
+   "default": "Approve",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Approve / Send Back / Reject: the approver. Apply / Withdraw: the applicant. Confirm Read: a circulation recipient. Facility bookings: Approve and Reject only. Posts on the bulletin board: Approve and Send Back only"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "document_title",
+   "fieldtype": "Data",
+   "label": "Subject",
+   "read_only": 1
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Data",
+   "label": "Result",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "section_comment",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "comment",
+   "fieldtype": "Small Text",
+   "label": "Comment",
+   "description": "Required to send back or reject"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Approval Action",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "report": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Desk User",
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "hash",
+ "is_submittable": 1,
+ "title_field": "document_title",
+ "description": "Ringi, facility-booking and bulletin-post actions as a document: approve, send back or reject (approvers), apply or withdraw (the applicant of a ringi), confirm read (circulation). Create it as a draft, then submit it: submitting performs the action as you, exactly like the button on the form."
+}

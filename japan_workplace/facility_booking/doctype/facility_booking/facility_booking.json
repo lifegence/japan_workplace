@@ -1,0 +1,308 @@
+{
+ "doctype": "DocType",
+ "name": "Facility Booking",
+ "module": "Facility Booking",
+ "engine": "InnoDB",
+ "creation": "2026-11-22 14:00:00.000000",
+ "modified": "2026-12-11 10:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "naming_series",
+  "facility",
+  "title",
+  "from_datetime",
+  "to_datetime",
+  "quantity",
+  "facility_quantity",
+  "column_break_main",
+  "status",
+  "booked_by",
+  "booked_by_name",
+  "employee",
+  "company",
+  "section_attendees",
+  "attendees",
+  "notify_attendees",
+  "notes",
+  "visibility",
+  "show_as_free",
+  "section_approval",
+  "approved_by",
+  "approved_on",
+  "on_behalf",
+  "rejection_reason",
+  "column_break_approval",
+  "event",
+  "repeat_of",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "FB-.YYYY.-",
+   "default": "FB-.YYYY.-",
+   "hidden": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "facility",
+   "fieldtype": "Link",
+   "label": "Facility",
+   "options": "Facility",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Purpose",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "from_datetime",
+   "fieldtype": "Datetime",
+   "label": "From",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "to_datetime",
+   "fieldtype": "Datetime",
+   "label": "To",
+   "reqd": 1
+  },
+  {
+   "fieldname": "quantity",
+   "fieldtype": "Int",
+   "label": "Quantity",
+   "default": "1",
+   "non_negative": 1,
+   "depends_on": "eval:doc.facility_quantity > 1"
+  },
+  {
+   "fieldname": "facility_quantity",
+   "fieldtype": "Int",
+   "label": "Facility Quantity",
+   "fetch_from": "facility.quantity",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nPending Approval\nApproved\nRejected\nCancelled",
+   "default": "Draft",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "booked_by",
+   "fieldtype": "Link",
+   "label": "Booked By",
+   "options": "User",
+   "reqd": 1,
+   "default": "__user",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "booked_by_name",
+   "fieldtype": "Data",
+   "label": "Booked By Name",
+   "fetch_from": "booked_by.full_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "fetch_from": "facility.company",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "section_attendees",
+   "fieldtype": "Section Break",
+   "label": "Attendees"
+  },
+  {
+   "fieldname": "attendees",
+   "fieldtype": "Table",
+   "label": "Attendees",
+   "options": "Facility Booking Attendee",
+   "description": "Attendees see this booking in their calendar once it is approved"
+  },
+  {
+   "fieldname": "notify_attendees",
+   "fieldtype": "Check",
+   "label": "Notify Attendees",
+   "default": "0",
+   "description": "Tell the attendees when this booking is submitted"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "visibility",
+   "fieldtype": "Select",
+   "label": "Shown to Colleagues",
+   "options": "\nShow Title\nBusy Only",
+   "description": "In the group schedule. Empty: the site default. The facility screens always show the purpose to everyone who can use the facility."
+  },
+  {
+   "fieldname": "show_as_free",
+   "fieldtype": "Check",
+   "label": "Show as Free",
+   "default": "0"
+  },
+  {
+   "fieldname": "section_approval",
+   "fieldtype": "Section Break",
+   "label": "Approval",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved / Rejected By",
+   "options": "User",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved / Rejected On",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "on_behalf",
+   "fieldtype": "Check",
+   "label": "Approved by a Delegate",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Rejection Reason",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "depends_on": "eval:doc.status=='Rejected'"
+  },
+  {
+   "fieldname": "column_break_approval",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "event",
+   "fieldtype": "Link",
+   "label": "Calendar Event",
+   "options": "Event",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "repeat_of",
+   "fieldtype": "Link",
+   "label": "Repeat Of",
+   "options": "Facility Booking",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "The first booking of a repeating series"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Facility Booking",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Facility Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Desk User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "autoname": "naming_series:",
+ "is_submittable": 1,
+ "title_field": "title",
+ "show_title_field_in_link": 1,
+ "search_fields": "facility,from_datetime",
+ "track_changes": 1,
+ "is_calendar_and_gantt": 1
+}

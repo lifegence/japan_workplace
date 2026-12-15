@@ -1,0 +1,90 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 23:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "webhook_note",
+  "channel_secret",
+  "channel_access_token",
+  "cb1",
+  "allow_checkin",
+  "allow_expense",
+  "expense_type",
+  "code_minutes"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Use the LINE connection"
+  },
+  {
+   "fieldname": "webhook_note",
+   "fieldtype": "HTML",
+   "options": "<p class='text-muted small'>Set the Webhook URL of the Messaging API channel in LINE Developers to <code>https://(this site)/api/method/japan_workplace.line_connect.webhook.receive</code>, and turn off auto-reply messages.</p>"
+  },
+  {
+   "fieldname": "channel_secret",
+   "fieldtype": "Password",
+   "label": "Channel Secret"
+  },
+  {
+   "fieldname": "channel_access_token",
+   "fieldtype": "Password",
+   "label": "Channel Access Token (long-lived)"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "allow_checkin",
+   "fieldtype": "Check",
+   "label": "Accept clock-in and clock-out",
+   "default": "1",
+   "description": "Creates an HRMS Employee Checkin"
+  },
+  {
+   "fieldname": "allow_expense",
+   "fieldtype": "Check",
+   "label": "Accept expense claims (photos of receipts)",
+   "default": "1"
+  },
+  {
+   "fieldname": "expense_type",
+   "fieldtype": "Link",
+   "label": "Expense Type for Claims from LINE",
+   "options": "Expense Claim Type",
+   "depends_on": "allow_expense",
+   "description": "Used for the line of the expense claim made from LINE (when HRMS expense claims are made)"
+  },
+  {
+   "fieldname": "code_minutes",
+   "fieldtype": "Int",
+   "label": "Link Code Valid For (Minutes)",
+   "default": "10"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-13 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "LINE Connect",
+ "name": "LINE Connect Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "issingle": 1
+}

@@ -1,0 +1,93 @@
+{
+ "doctype": "DocType",
+ "name": "Ringi Route Template Step",
+ "module": "Ringi",
+ "engine": "InnoDB",
+ "creation": "2026-11-25 12:00:00.000000",
+ "modified": "2026-11-26 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "field_order": [
+  "step_no",
+  "step_type",
+  "approver_source",
+  "user",
+  "role",
+  "level",
+  "group_rule"
+ ],
+ "fields": [
+  {
+   "fieldname": "step_no",
+   "fieldtype": "Int",
+   "label": "Step No",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Rows with the same step number are processed in parallel"
+  },
+  {
+   "fieldname": "step_type",
+   "fieldtype": "Select",
+   "label": "Step Type",
+   "options": "Approval\nConsultation\nDecision\nCirculation",
+   "default": "Approval",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "approver_source",
+   "fieldtype": "Select",
+   "label": "Approver",
+   "options": "User\nRole\nSuperior\nDepartment Head",
+   "default": "User",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Superior: the applicant's reports-to in Employee (level 1) or their superior (level 2). Department Head: the head of the ringi's department (level 1) or of the department above (level 2)"
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "User",
+   "options": "User",
+   "depends_on": "eval:doc.approver_source=='User'",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "role",
+   "fieldtype": "Link",
+   "label": "Role",
+   "options": "Role",
+   "depends_on": "eval:doc.approver_source=='Role'",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "level",
+   "fieldtype": "Int",
+   "label": "Level",
+   "default": "1",
+   "depends_on": "eval:['Superior','Department Head'].includes(doc.approver_source)"
+  },
+  {
+   "fieldname": "group_rule",
+   "fieldtype": "Select",
+   "label": "Completion",
+   "options": "All\nAny",
+   "default": "All",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "All: every approver in this step must approve. Any: one approval completes the step"
+  }
+ ],
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "row_format": "Dynamic",
+ "istable": 1,
+ "editable_grid": 1
+}
