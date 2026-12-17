@@ -9,7 +9,7 @@ turns it into what the viewer may see.
 
 Entry fields: person, start, end, all_day, kind, doctype, name, title, location, plus
 - busy: counts as taken when looking for a free time;
-- tentative: not settled yet (a booking waiting for approval, an optional attendee);
+- tentative: not settled yet (a booking waiting for approval, an optional attendee, an invitation not yet accepted);
 - visibility: Event only, the owner's choice.
 """
 
@@ -34,18 +34,21 @@ def entry(person, start, end, kind, **kw):
 
 
 def events(people, start, end):
-	"""Frappe events: the owner's, and those of the participants who have not declined."""
+	"""Frappe events: the owner's, and those of the participants who have not declined.
+
+	Anyone may name a colleague as a participant, so for the participant the event is only an invitation until they
+	accept it: it stays tentative on their row."""
 	fields = ", ".join(f"e.`{f}`" for f in EVENT_FIELDS)
 	period = """e.status = 'Open' and e.starts_on < %(end)s and (
 		(e.repeat_this_event = 0 and (e.ends_on > %(start)s or e.starts_on >= %(before)s or (e.all_day = 1 and e.ends_on >= %(before)s)))
 		or (e.repeat_this_event = 1 and (e.repeat_till is null or e.repeat_till >= %(repeat_from)s)))"""
 	rows = frappe.db.sql(
-		f"""select {fields}, e.owner as person from `tabEvent` e
+		f"""select {fields}, e.owner as person, 'Yes' as answer from `tabEvent` e
 			where e.owner in %(people)s and {period} and ifnull(e.attending, '') != 'No'
 				and not exists (select 1 from `tabEvent Participants` p where p.parent = e.name
 					and p.parenttype = 'Event' and p.email = e.owner and p.attending = 'No')
 		union
-		select {fields}, p.email as person from `tabEvent Participants` p join `tabEvent` e on e.name = p.parent
+		select {fields}, p.email as person, p.attending as answer from `tabEvent Participants` p join `tabEvent` e on e.name = p.parent
 			where p.parenttype = 'Event' and p.email in %(people)s and ifnull(p.attending, '') != 'No' and {period}""",
 		{
 			"people": people,
@@ -66,11 +69,12 @@ def events(people, start, end):
 		if not person or (e.name, person) in seen:
 			continue
 		seen.add((e.name, person))
+		invited = person.lower() != (e.owner or "").lower() and e.answer != "Yes"
 		for begins, ends in occurrences(e, start, end):
 			found.append(
 				entry(
 					person, begins, ends, "event",
-					all_day=bool(e.all_day), busy=not e.jw_show_as_free, doctype="Event", name=e.name,
+					all_day=bool(e.all_day), busy=not e.jw_show_as_free, tentative=invited, doctype="Event", name=e.name,
 					title=e.subject, location=e.location, visibility=e.jw_visibility,
 				)
 			)  # fmt: skip

@@ -1002,3 +1002,12 @@ Only the sender can remind,催促できるのは送った人だけです
 It is not circulating,回覧中ではありません
 Only the sender can see the results,集計を見られるのは送った人だけです
 Choice / Answer,選択肢・回答
+Accepted,参加,Event Invitation
+Maybe,未定,Event Invitation
+Declined,不参加,Event Invitation
+You have not answered this invitation yet,この予定への出欠をまだ回答していません,Event Invitation
+Accept,参加する,Event Invitation
+Decline,参加しない,Event Invitation
+Reply,出欠の回答,Event Invitation
+"Answer Yes, Maybe or No",参加・未定・不参加のどれかで回答してください
+You are not a participant of this schedule,この予定の参加者ではありません

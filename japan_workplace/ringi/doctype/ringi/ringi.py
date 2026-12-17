@@ -552,10 +552,15 @@ def resolve_approvers(template_step, applicant, keep_applicant=False, department
 
 
 def is_participant(doc, user):
-	"""Applicant, approvers on the route, their current delegates, and circulation once it has started."""
+	"""Applicant, approvers on the route, their current delegates, and circulation once it has started.
+
+	Approvers and delegates come in only with a round that has been applied: the route being prepared (round 0) is
+	part of the applicant's draft, which no one else reads before it is applied."""
 	if user in (doc.get("applicant"), doc.get("owner")):
 		return True
 	for r in doc.get("steps") or []:
+		if not cint(r.round):
+			continue
 		if r.approver == user and not (r.step_type == "Circulation" and r.status == "Waiting"):
 			return True
 		if r.delegates and f",{user}," in r.delegates:
@@ -582,7 +587,7 @@ def get_permission_query_conditions(user=None):
 	u = frappe.db.escape(user)
 	return (
 		f"(`tabRingi`.applicant = {u} or `tabRingi`.owner = {u} or exists (select 1 from `tabRingi Step` s "
-		f"where s.parent = `tabRingi`.name and s.parenttype = 'Ringi' and ("
+		f"where s.parent = `tabRingi`.name and s.parenttype = 'Ringi' and s.round > 0 and ("
 		f"(s.approver = {u} and not (s.step_type = 'Circulation' and s.status = 'Waiting')) "
 		f"or s.delegates like {frappe.db.escape('%,' + user + ',%')})))"
 	)

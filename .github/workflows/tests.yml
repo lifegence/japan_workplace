@@ -69,7 +69,7 @@ jobs:
             cd ~/frappe-bench
             nohup bench serve --port 8000 > /tmp/serve.log 2>&1 &
             for i in \$(seq 1 30); do curl -sf -o /dev/null http://localhost:8000/ && break; sleep 2; done
-            # The tests need a company; Frappe HR's test setup creates one.
-            bench --site test.localhost execute hrms.tests.test_utils.before_tests
+            # The tests need a company, as on any site after the setup wizard.
+            bench --site test.localhost execute japan_workplace.tests.ci_setup.setup
             bench --site test.localhost run-tests --app japan_workplace
           "

@@ -82,3 +82,29 @@ japan_workplace.whereabouts_dialog = (done) => {
 		dialog.show();
 	});
 };
+
+// An event someone else put me in (参加者として追加された予定): it is an invitation until I accept it.
+frappe.ui.form.on("Event", {
+	refresh(frm) {
+		const me = (frm.doc.event_participants || []).find((p) => p.email === frappe.session.user);
+		if (frm.is_new() || !me || frm.doc.owner === frappe.session.user) return;
+		const label = { Yes: __("Accepted", null, "Event Invitation"), Maybe: __("Maybe", null, "Event Invitation"), No: __("Declined", null, "Event Invitation") }[me.attending];
+		frm.dashboard.set_headline_alert(label || __("You have not answered this invitation yet", null, "Event Invitation"), label ? "blue" : "yellow");
+		[
+			["Yes", __("Accept", null, "Event Invitation")],
+			["Maybe", __("Maybe", null, "Event Invitation")],
+			["No", __("Decline", null, "Event Invitation")],
+		]
+			.filter(([answer]) => answer !== me.attending)
+			.forEach(([answer, text]) =>
+				frm.add_custom_button(
+					text,
+					() =>
+						frappe
+							.xcall("japan_workplace.schedule.participants.respond", { event: frm.doc.name, attending: answer })
+							.then(() => frm.reload_doc()),
+					__("Reply", null, "Event Invitation")
+				)
+			);
+	},
+});

@@ -12,7 +12,7 @@ from japan_workplace.facility_booking.doctype.facility_booking.facility_booking 
 from japan_workplace.facility_booking.doctype.facility_booking.test_facility_booking import make_facility
 from japan_workplace.org import has_concurrent_posts, members_of
 from japan_workplace.ringi.doctype.ringi.test_ringi import as_user, make_employee, make_user
-from japan_workplace.schedule import api
+from japan_workplace.schedule import api, participants
 from japan_workplace.schedule.test_schedule import ADMIN, FOREIGN, MATE, ME, SECRET, THIRD, add_event, settings
 
 DAY = "2027-02-02"
@@ -179,6 +179,31 @@ class TestScheduleApi(IntegrationTestCase):
 		self.assertEqual({e["person"] for e in view(users=[ME, MATE])["entries"]}, {ME, MATE})
 		# They take part, but only the owner changes it.
 		self.assertFalse(frappe.has_permission("Event", "write", ev.name, user=MATE))
+
+	def test_a_participant_is_invited_until_they_accept(self):
+		ev = create(participants=[MATE])["name"]
+		of = lambda person, user=MATE: [e for e in view(user, users=[ME, MATE])["entries"] if e["person"] == person]  # noqa: E731
+		[mine], [theirs] = of(ME, ME), of(MATE)
+		self.assertFalse(mine["tentative"])  # the one who made it
+		self.assertTrue(theirs["tentative"])  # not accepted yet: on their row only as an invitation
+		self.assertEqual(as_user(MATE, participants.respond, ev, "Yes"), "Yes")
+		self.assertFalse(of(MATE)[0]["tentative"])
+		as_user(MATE, participants.respond, ev, "Maybe")
+		self.assertTrue(of(MATE)[0]["tentative"])
+		# Declining takes it off their schedule and their calendar.
+		as_user(MATE, participants.respond, ev, "No")
+		self.assertEqual(of(MATE), [])
+		self.assertFalse(frappe.db.exists("DocShare", {"share_doctype": "Event", "share_name": ev, "user": MATE}))
+		as_user(MATE, participants.respond, ev, "Yes")  # changed their mind
+		self.assertTrue(frappe.db.exists("DocShare", {"share_doctype": "Event", "share_name": ev, "user": MATE}))
+		self.assertEqual(len(of(MATE)), 1)
+
+	def test_no_one_answers_for_someone_else(self):
+		ev = create(participants=[MATE])["name"]
+		for user in (ME, THIRD):  # the owner, and someone not invited
+			self.assertRaises(frappe.PermissionError, as_user, user, participants.respond, ev, "Yes")
+		self.assertRaises(frappe.ValidationError, as_user, MATE, participants.respond, ev, "Sure")
+		self.assertIn(frappe.db.get_value("Event Participants", {"parent": ev}, "attending"), (None, ""))
 
 	def test_all_day(self):
 		create(start=DAY, end="2027-02-03", all_day=1)

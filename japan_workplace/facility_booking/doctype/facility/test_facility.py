@@ -4,7 +4,7 @@
 import frappe
 from frappe.tests import IntegrationTestCase
 
-IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "User", "Role", "Department"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "User", "Role", "Department", "Ringi Type"]
 
 
 class TestFacility(IntegrationTestCase):

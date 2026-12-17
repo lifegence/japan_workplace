@@ -10,7 +10,7 @@ from frappe.utils import cint
 
 from japan_workplace.schedule.api import _check_role
 from japan_workplace.schedule.names import as_answer, resolve_department
-from japan_workplace.workplace_portal.directory import search
+from japan_workplace.workplace_portal.directory import search, sees_superior
 
 MAX_ROWS = 200  # the AI agent cuts a report here without saying so
 
@@ -33,7 +33,7 @@ def execute(filters=None):
 			"concurrent": ", ".join(label(d) for d in posts),
 			"designation": e.designation,
 			"branch": e.branch,
-			"superior": names.get(e.reports_to),
+			"superior": names.get(e.reports_to) if sees_superior(e) else None,
 			"extension": e.jw_extension,
 			"work_mobile": e.jw_work_mobile,
 			"email": e.company_email,

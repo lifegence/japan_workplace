@@ -7,6 +7,9 @@ Ordinary employees cannot read Employee, which also holds bank accounts, familie
 here widens that permission: these functions read a fixed list of fields and build their answers field by field, and no
 argument can ask for another one. Left out on purpose: the standard "Mobile" field (usually a private number; the
 company's phone has a field of its own), the preferred and personal e-mail addresses, and the leave type.
+
+The reporting line (上長) is HR data rather than a way to reach someone: it is sent only to HR (and System Managers) and
+to the person themselves.
 """
 
 import unicodedata
@@ -25,6 +28,7 @@ FIELDS = (
 	"company_email", "jw_extension", "jw_work_mobile",
 )  # fmt: skip
 KANA = ("jp_last_name_kana", "jp_first_name_kana")  # japan_hr_compliance
+HR_ROLES = {"HR Manager", "HR User", "System Manager"}
 
 
 def _plain(text):
@@ -97,6 +101,11 @@ def _row(e, posts, departments):
 	}
 
 
+def sees_superior(e):
+	"""Whether the viewer may see whom the employee reports to: HR, and the employee themselves."""
+	return bool(e.user_id and e.user_id == frappe.session.user) or bool(HR_ROLES & set(frappe.get_roles()))
+
+
 def _image(e):
 	"""The photo, if colleagues can open it: a private file belongs to the Employee, which they cannot read."""
 	image = e.image or (e.user_id and frappe.get_cached_value("User", e.user_id, "user_image"))
@@ -128,7 +137,7 @@ def get_person(name: str):
 		frappe.throw(_("This person is not in the directory"), frappe.DoesNotExistError)
 	departments = _department_info()
 	posts = [d for d in concurrent_departments(name).get(name, ()) if d != e.department]
-	superior = listed.get(e.reports_to)
+	superior = listed.get(e.reports_to) if sees_superior(e) else None
 	user = e.user_id if e.user_id and frappe.db.get_value("User", e.user_id, "enabled") else None
 	return {
 		**_row(e, posts, departments),

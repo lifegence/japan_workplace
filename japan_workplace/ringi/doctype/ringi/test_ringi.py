@@ -2,6 +2,7 @@
 # License: GNU General Public License v3. See license.txt
 
 import frappe
+import frappe.client
 from frappe.tests import IntegrationTestCase
 
 from frappe.utils import add_days, nowdate
@@ -46,9 +47,18 @@ def make_user(email, roles=()):
 	return email
 
 
+def ensure_test_company():
+	"""The company the test employees belong to, inserted directly (no chart of accounts needed)."""
+	if not frappe.db.exists("Company", "RG Test Co"):
+		company = frappe.get_doc({"doctype": "Company", "company_name": "RG Test Co", "abbr": "RGT", "default_currency": "JPY"})
+		company.name = "RG Test Co"
+		company.db_insert()
+
+
 def make_employee(user, reports_to=None):
 	name = frappe.db.get_value("Employee", {"user_id": user})
 	if not name:
+		ensure_test_company()
 		emp = frappe.get_doc(
 			{
 				"doctype": "Employee",
@@ -331,6 +341,24 @@ class TestRingi(IntegrationTestCase):
 		self.assertTrue(as_user(MANAGER, frappe.has_permission, "Ringi", "read", r.name))
 		self.assertFalse(as_user(OUTSIDER, frappe.has_permission, "Ringi", "read", r.name))
 		self.assertFalse(as_user(MANAGER, frappe.has_permission, "Ringi", "write", r.name))
+
+	def test_approvers_do_not_read_the_draft(self):
+		r = new_ringi(300_000)
+		as_user(APPLICANT, build_route, r.name)  # the route names MANAGER, but the ringi is not applied yet
+		reads = lambda u: as_user(u, frappe.has_permission, "Ringi", "read", r.name)  # noqa: E731
+		listed = lambda u: r.name in as_user(u, frappe.get_list, "Ringi", pluck="name")  # noqa: E731
+		self.assertFalse(reads(MANAGER))
+		self.assertFalse(listed(MANAGER))
+		self.assertRaises(frappe.PermissionError, as_user, MANAGER, frappe.client.get, "Ringi", r.name)
+		self.assertTrue(reads(APPLICANT))
+		self.assertTrue(listed(APPLICANT))
+		as_user(APPLICANT, apply, r.name)
+		self.assertTrue(reads(MANAGER))
+		self.assertTrue(listed(MANAGER))
+		# Sent back: the approvers of the applied round still read it.
+		as_user(MANAGER, send_back, r.name, "More detail")
+		self.assertTrue(reads(MANAGER))
+		self.assertEqual(status_of(r.name), "Returned")
 
 
 def delegate(user, deputy, start=None, end=None, **kw):
