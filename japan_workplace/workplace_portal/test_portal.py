@@ -66,7 +66,7 @@ class TestDirectory(Portal):
 	def test_only_the_chosen_fields(self):
 		person = as_user(ME, directory.get_person, employee(MATE))
 		self.assertEqual((person["extension"], person["work_mobile"], person["email"]), ("4321", "080-9999-0000", "mate@co.example"))
-		self.assertEqual(person["superior"]["id"], employee(THIRD))
+		self.assertIsNone(person["superior"])  # HR data: see test_superior_only_for_hr_and_self
 		self.assertEqual(
 			set(person),
 			{"id", "full_name", "kana", "image", "department", "concurrent", "designation", "extension", "company", "branch", "superior",
@@ -77,6 +77,22 @@ class TestDirectory(Portal):
 		text = json.dumps([person, self.find(), report["result"]], default=str)
 		for value in PRIVATE.values():
 			self.assertNotIn(value, text)
+
+	def test_superior_only_for_hr_and_self(self):
+		mate, third = employee(MATE), employee(THIRD)
+		superior = lambda user: as_user(user, directory.get_person, mate)["superior"]  # noqa: E731
+		reported = lambda user: as_user(user, run_report, "Employee Directory", filters={"search": "4321"})["result"][0]["superior"]  # noqa: E731
+		self.assertIsNone(superior(ME))  # a colleague
+		self.assertIsNone(reported(ME))
+		self.assertEqual(superior(MATE)["id"], third)  # themselves
+		self.assertEqual(superior(ADMIN)["id"], third)  # System Manager
+		self.assertEqual(reported(ADMIN), NAMES[THIRD])
+		if frappe.db.exists("Role", "HR User"):
+			user = frappe.get_doc("User", ME)
+			user.add_roles("HR User")
+			self.addCleanup(lambda: frappe.get_doc("User", ME).remove_roles("HR User"))
+			self.assertEqual(superior(ME)["id"], third)
+			self.assertEqual(reported(ME), NAMES[THIRD])
 
 	def test_search(self):
 		mate = employee(MATE)
