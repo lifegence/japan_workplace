@@ -6,13 +6,18 @@
 Frappe lets a participant open an event but does not put it in their calendar or tell them. With "Share with
 Participants and Notify" on the event both are done, whoever makes it: the group schedule, the standard form or the
 AI agent. Events without it are left exactly as Frappe treats them.
+
+Being named is an invitation, not a commitment: the event is tentative on the participant's row until they accept it
+(`respond`), and declining takes it off their schedule and their calendar.
 """
 
 import frappe
+from frappe import _
 
 from japan_workplace import notify
 
 MESSAGE = "You were added to a schedule: {0}"
+ANSWERS = ("Yes", "Maybe", "No")
 
 
 def validate(doc, method=None):
@@ -46,3 +51,26 @@ def on_update(doc, method=None):
 			notify.notify_user(doc, user, MESSAGE)
 	for user in told - set(now):
 		frappe.share.remove("Event", doc.name, user, flags={"ignore_permissions": True, "ignore_share_permission": True})
+
+
+@frappe.whitelist(methods=["POST"])
+def respond(event: str, attending: str):
+	"""The participant's own answer to an invitation: Yes, Maybe or No. No one can answer for someone else."""
+	if attending not in ANSWERS:
+		frappe.throw(_("Answer Yes, Maybe or No"))
+	user = frappe.session.user
+	rows = frappe.get_all(
+		"Event Participants",
+		filters={"parent": event, "parenttype": "Event", "parentfield": "event_participants", "email": user},
+		pluck="name",
+	)
+	if not rows:
+		frappe.throw(_("You are not a participant of this schedule"), frappe.PermissionError)
+	for row in rows:
+		frappe.db.set_value("Event Participants", row, "attending", attending)
+	flags = {"ignore_permissions": True, "ignore_share_permission": True}
+	if attending == "No":
+		frappe.share.remove("Event", event, user, flags=flags)
+	elif frappe.db.get_value("Event", event, "jw_notify_participants"):
+		frappe.share.add_docshare("Event", event, user, read=1, notify=0, flags=flags)
+	return attending
